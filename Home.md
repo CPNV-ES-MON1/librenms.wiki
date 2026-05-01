@@ -18,7 +18,8 @@ Distribution retenue : Ubuntu 22.04 LTS (Jammy Jellyfish)
 * Langue système : en_US.UTF-8
 * Timezone : Europe/Zurich
 
-### Pourquoi Ubuntu 22.04 : C'est la distribution la plus documentée dans les guides officiels LibreNMS. Elle fournit nativement PHP 8.2+, MariaDB 10.6 et Nginx dans ses dépôts, ce qui simplifie l'installation. Le support LTS garantit des mises à jour de sécurité jusqu'en 2027 sans changer de distribution.
+### Pourquoi Ubuntu 22.04 : 
+C'est la distribution la plus documentée dans les guides officiels LibreNMS. Elle fournit nativement PHP 8.2+, MariaDB 10.6 et Nginx dans ses dépôts, ce qui simplifie l'installation. Le support LTS garantit des mises à jour de sécurité jusqu'en 2027 sans changer de distribution.
 
 Source : https://docs.librenms.org/Installation/Install-LibreNMS/
 
