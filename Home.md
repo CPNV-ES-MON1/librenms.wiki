@@ -80,12 +80,12 @@ Le stockage se répartit en trois zones fonctionnelles : le système d'exploitat
 | Nginx     | Stable       | Serveur web (recommandé officiellement)           |
 | Python    | 3.6+         | Scripts de polling et plugins                     |
 
-| Composant | Version min. | Rôle                                              |
-|-----------|--------------|---------------------------------------------------|
-| PHP       | 8.2+         | Moteur applicatif de LibreNMS                     |
-| MariaDB   | 10.5+        | Stockage de la configuration et des alertes       |
-| Nginx     | Stable       | Serveur web (recommandé officiellement)           |
-| Python    | 3.6+         | Scripts de polling et plugins                     |
+| Composant | Version min. | Rôle                                               |
+|-----------|--------------|----------------------------------------------------|
+| RRDtool   | 1.4+         | Stockage des métriques horodatées                  |
+| Net-SNMP  | 5.7+         | Polling des équipements (SNMP v1/v2c/v3)           |
+| Git       | —            | Téléchargement et mises à jour de LibreNMS         |
+| Composer  | —            | Gestion des dépendances PHP (vendor/)              |
 
 ### Extension php requises
 Ces extensions sont vérifiées automatiquement par le script validate.php de LibreNMS. Elles doivent toutes être présentes avant l'installation.
@@ -102,6 +102,50 @@ Ces extensions sont vérifiées automatiquement par le script validate.php de Li
 | simplexml + xml     | Parsing des MIB SNMP et des réponses XML                     |
 | zlib                | Compression des données échangées                            |
 
+### Extensions php optionnels 
+
+| Extension | Utilité                                              | Priorité       |
+|-----------|------------------------------------------------------|----------------|
+| posix     | Gestion des processus UNIX du dispatcher de polling  | Recommandée    |
+| memcached | Cache des sessions et requêtes fréquentes            | Optionnelle    |
+| gmp       | Calculs réseau IPv6 et BGP                           | Optionnelle    |
+| ldap      | Authentification via Active Directory/LDAP          | Selon besoin   |
+
+Source extension php : https://github.com/librenms/librenms/blob/master/composer.json
+
+## Récapitulatif — Spécifications par environnement
+### Environnement de développement 
+| Paramètre               | Valeur              | Note                                                        |
+|------------------------|---------------------|-------------------------------------------------------------|
+| OS                     | Ubuntu 22.04 LTS    |                                                             |
+| Type de machine        | VM locale           | VirtualBox, VMware, Proxmox ou WSL2                         |
+| CPU                    | 2 vCPU              | Minimum recommandé officiel                                 |
+| RAM                    | 4 Go                | Recommandation officielle pour < 20 équipements             |
+| Disque                 | 20 Go (HDD ou SSD)  | OS : 15 Go + données : 5 Go                                 |
+| Réseau                 | NAT + SSH           | Accès SSH depuis l'hôte                                     |
+| Équipements supervisés | < 20                | Tests fonctionnels uniquement                               |
+
+### Environnement de staging 
+| Paramètre               | Valeur               | Note                                                             |
+|------------------------|----------------------|------------------------------------------------------------------|
+| OS                     | Ubuntu 22.04 LTS     |                                                                  |
+| Type de machine        | VM ou VPS            | Proxmox, cloud, bare metal                                       |
+| CPU                    | 2 vCPU               | Identique au dev — charge très faible                            |
+| RAM                    | 4 Go                 | Marge confortable pour conditions réelles                        |
+| Disque                 | 30 Go SSD            | OS : 15 Go + données : 15 Go (marge incluse)                     |
+| Réseau                 | Accès SNMP UDP/161   | Joignabilité des équipements supervisés requise                  |
+| Équipements supervisés | < 20                 | Conditions proches de la production finale                        |
+| Services additionnels  | rrdcached            | Recommandé pour réduire les I/O                                  |
+
+## Références
+* Installation officielle LibreNMS : 
+https://docs.librenms.org/Installation/Install-LibreNMS/
+* Exemples de configurations matérielles (communauté) : 
+https://docs.librenms.org/Support/Example-Hardware-Setup/
+* Dépôt GitHub LibreNMS : 
+https://github.com/librenms/librenms
+* Forum communautaire : 
+https://community.librenms.org/
 
 
 
