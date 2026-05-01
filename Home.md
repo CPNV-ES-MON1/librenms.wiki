@@ -24,5 +24,28 @@ C'est la distribution la plus documentée dans les guides officiels LibreNMS. El
 Source : https://docs.librenms.org/Installation/Install-LibreNMS/
 
 ## Processeur 
+Pour moins de 20 équipements, la charge CPU est très faible. LibreNMS lance un worker de polling par équipement toutes les 5 minutes ; avec moins de 20 équipements, le dispatcher n'a besoin que de quelques secondes par cycle.
+
+| Paramètre              | Valeur retenue     | Justification                                           |
+|------------------------|--------------------|----------------------------------------------------------|
+| Environnement DEV      | 2 vCPU             | Suffisant pour < 20 équipements en test                 |
+| Environnement STAGING  | 2 vCPU             | Charge réelle légère, 2 cœurs amplement suffisants      |
+| Type recommandé        | x86_64 moderne     | Tout CPU récent convient (pas de contrainte spécifique) |
+
+### Pourquoi 2 vCPU ?
+La documentation officielle LibreNMS indique 2 cœurs minimum pour 1 à 20 équipements. Le polling de 20 équipements en SNMP représente une charge négligeable, un seul cœur serait techniquement suffisant, mais 2 vCPU garantit une réactivité correcte de l'interface web en parallèle du polling.
+
+## Mémoire RAM 
+La RAM est consommée par quatre composants principaux : le système d'exploitation, Nginx + PHP-FPM (interface web), MariaDB (base de données), et RRDcached (cache d'écriture des métriques).
+
+| Composant            | RAM allouée   | Rôle                                      |
+|----------------------|---------------|-------------------------------------------|
+| OS Ubuntu            | ~400 Mo       | Processus système de base                 |
+| Nginx + PHP-FPM      | ~300–500 Mo   | Interface web LibreNMS                    |
+| MariaDB              | ~1–1,5 Go     | Base de données + cache InnoDB            |
+| RRDcached            | ~100–200 Mo   | Cache d'écriture des fichiers RRD         |
+| Polling workers      | ~200 Mo       | Processus SNMP temporaires                |
+| TOTAL                | ~2,5 Go utilisés | Marge confortable avec 4 Go           |
+
 
 # Architecture logicielle
