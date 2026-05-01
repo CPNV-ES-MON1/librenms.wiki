@@ -47,5 +47,64 @@ La RAM est consommée par quatre composants principaux : le système d'exploitat
 | Polling workers      | ~200 Mo       | Processus SNMP temporaires                |
 | TOTAL                | ~2,5 Go utilisés | Marge confortable avec 4 Go           |
 
+### Ram retenue : 4GO
+La documentation LibreNMS recommande 4 Go pour 1 à 20 équipements. Avec notre périmètre, la consommation réelle tourne autour de 2 à 2,5 Go, les 4 Go offrent une marge confortable pour les pics de charge (polling simultané, requêtes web, mises à jour).
+
+## Espace disque
+Le stockage se répartit en trois zones fonctionnelles : le système d'exploitation, l'application LibreNMS, et les données (base de données MariaDB + fichiers RRD des métriques).
+
+### Répartition recommandée
+
+| Zone                          | Chemin                | Espace alloué | Justification                                      |
+|-------------------------------|------------------------|---------------|----------------------------------------------------|
+| Système d'exploitation        | /                      | 15 Go         | Ubuntu 22.04 + paquets système                    |
+| Application LibreNMS          | /opt/librenms          | 3 Go          | Code source, vendor PHP, logs                     |
+| Base de données               | /var/lib/mysql         | 5 Go          | Faible volume pour < 20 équipements               |
+| Fichiers RRD (métriques)      | /opt/librenms/rrd      | 5 Go          | ~200–500 Mo réels pour 20 équipements             |
+| Marge / swap                  | —                      | 2 Go          | Swap et espace de manœuvre                        |
+| TOTAL                         | —                      | ~30 Go        | Confortable pour le périmètre projet              |
+
+### Type de stockage
+* Développement : HDD ou SSD, aucune contrainte à cette échelle.
+* Staging : SSD recommandé, RRDtool effectue des écritures aléatoires fréquentes, un SSD améliore la réactivité même pour peu d'équipements.
+
+### Disque retenu
+30 GO SSD pour le staging. Pour le développement, 20 Go suffisent (HDD acceptable). Le SSD est conseillé par la communauté LibreNMS dès que possible, indépendamment du volume de données.
+
+## Dépendances logicielles 
+### Stack principale
+| Composant | Version min. | Rôle                                              |
+|-----------|--------------|---------------------------------------------------|
+| PHP       | 8.2+         | Moteur applicatif de LibreNMS                     |
+| MariaDB   | 10.5+        | Stockage de la configuration et des alertes       |
+| Nginx     | Stable       | Serveur web (recommandé officiellement)           |
+| Python    | 3.6+         | Scripts de polling et plugins                     |
+
+| Composant | Version min. | Rôle                                              |
+|-----------|--------------|---------------------------------------------------|
+| PHP       | 8.2+         | Moteur applicatif de LibreNMS                     |
+| MariaDB   | 10.5+        | Stockage de la configuration et des alertes       |
+| Nginx     | Stable       | Serveur web (recommandé officiellement)           |
+| Python    | 3.6+         | Scripts de polling et plugins                     |
+
+### Extension php requises
+Ces extensions sont vérifiées automatiquement par le script validate.php de LibreNMS. Elles doivent toutes être présentes avant l'installation.
+
+| Extension PHP        | Utilité concrète                                              |
+|----------------------|---------------------------------------------------------------|
+| curl                | Appels API externes (alertes, webhooks)                      |
+| gd                  | Génération de graphiques dans l'interface web                |
+| json                | Communication interne et API REST LibreNMS                   |
+| mbstring            | Gestion des noms d'équipements avec caractères spéciaux      |
+| pcre                | Expressions régulières pour le parsing SNMP et les alertes   |
+| pdo + pdo_mysql     | Accès à la base de données MariaDB                           |
+| session             | Gestion des sessions utilisateurs dans l'interface web       |
+| simplexml + xml     | Parsing des MIB SNMP et des réponses XML                     |
+| zlib                | Compression des données échangées                            |
+
+
+
+
+
 
 # Architecture logicielle
