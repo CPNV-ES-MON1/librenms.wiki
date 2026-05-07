@@ -1,5 +1,42 @@
 # Choix du produit
-## Popularité du produit
+
+## Critères
+### Qualité de la documentation vs la communauté
+Le portail officiel offre de nombreuses sources comme:
+* [Lien vers le site communautaire](https://community.librenms.org/)
+* [Lien vers le github du projet](https://github.com/librenms/librenms/issues)
+* [Lien vers la documentation du produit](https://docs.librenms.org/)
+* [Lien vers le discord du projet](https://discord.gg/librenms)
+
+### Mise à jour récente
+Le produit est souvent mis à jour sur GitHub [pratiquement 1 commit par jour](https://github.com/librenms/librenms/commits/master/) et il possède également des [releases récentes](https://github.com/librenms/librenms/releases/tag/26.4.1) qui sont donc des versions «stables du produit».
+
+### Popularité du produit
+LibreNMS reste quand même un outil de monitoring assez connu avec environ 51k téléchargement via [Packagist](https://insights.linuxfoundation.org/project/librenms?end=2026-05-01&start=2025-05-01&timeRange=past365days) qui est « le dépôt officiel de packages PHP ce qui est assez énorme car ça ne prend pas en compte les installations Docker, Linux ou les git clones. Partant du principe que cette stat n’est pas complète LibreNMS dépasse surement plus de 100k téléchargement dans le monde ce qui en fais un produit assez populaire.
+
+### Ergonomie des interfaces graphiques
+LibreNMS possède une interface assez simple d’utilisation mais ce n’est pas une interface « belle/moderne ». Mais le fais que ça soit assez simple d’utilisation rend l’interface très ergonomique. Pour vérifier ces différents points j’ai utilisé la [version démo de LibreNMS](https://www.librenms.org/#try) pour tester par moi-même et j’ai également vérifier les [images disponibles sur leurs site web](https://www.librenms.org/#screenshots).
+
+## Contraintes techniques
+* LibreNMS
+
+| Critère | Source | Evaluation |
+|-----------|-----------|-----------|
+| Self-hosting sur une distribution Linux  | [LibreNMS Installation](https://docs.librenms.org/Installation/Install-LibreNMS/#prepare-linux-server)  | 👍 |
+| Licence complète jusqu'à la fin du module4  | [LibreNMS Licence](https://github.com/librenms/librenms#license)  | 👍 |
+| Dispose d'un agent pour Linux |  [Check_MK Agent for Linux](https://docs.librenms.org/Extensions/Agent-Setup/#linux-bsd)| 👍  |
+| Dispose d'un agent pour Windows | [Check_MK Agent for Windows](https://docs.librenms.org/Extensions/Agent-Setup/#windows) | 👍  |
+
+## Fonctionnalités
+
+| Critère | Source | Evaluation |
+|-----------|-----------|-----------|
+| Gestion d'accès au niveau d'un Dashboard | [Authorization](https://docs.librenms.org/Installation/Install-LibreNMS/#prepare-linux-server)  | 👍 |
+| Licence complète jusqu'à la fin du module4  | [LibreNMS Licence](https://github.com/librenms/librenms#license)  | 👍 |
+| Dispose d'un agent pour Linux |  [Check_MK Agent for Linux](https://docs.librenms.org/Extensions/Agent-Setup/#linux-bsd)| 👍  |
+| Dispose d'un agent pour Windows | [Check_MK Agent for Windows](https://docs.librenms.org/Extensions/Agent-Setup/#windows) | 👍  |
+| Dispose d'un agent pour Linux |  [Check_MK Agent for Linux](https://docs.librenms.org/Extensions/Agent-Setup/#linux-bsd)| 👍  |
+| Dispose d'un agent pour Windows | [Check_MK Agent for Windows](https://docs.librenms.org/Extensions/Agent-Setup/#windows) | 👍  |
 
 # Configuration matériel du serveur
 
