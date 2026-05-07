@@ -31,12 +31,12 @@ LibreNMS possède une interface assez simple d’utilisation mais ce n’est pas
 
 | Critère | Source | Evaluation |
 |-----------|-----------|-----------|
-| Gestion d'accès au niveau d'un Dashboard | [Authorization](https://docs.librenms.org/Installation/Install-LibreNMS/#prepare-linux-server)  | 👍 |
-| Licence complète jusqu'à la fin du module4  | [LibreNMS Licence](https://github.com/librenms/librenms#license)  | 👍 |
-| Dispose d'un agent pour Linux |  [Check_MK Agent for Linux](https://docs.librenms.org/Extensions/Agent-Setup/#linux-bsd)| 👍  |
-| Dispose d'un agent pour Windows | [Check_MK Agent for Windows](https://docs.librenms.org/Extensions/Agent-Setup/#windows) | 👍  |
-| Dispose d'un agent pour Linux |  [Check_MK Agent for Linux](https://docs.librenms.org/Extensions/Agent-Setup/#linux-bsd)| 👍  |
-| Dispose d'un agent pour Windows | [Check_MK Agent for Windows](https://docs.librenms.org/Extensions/Agent-Setup/#windows) | 👍  |
+| Gestion d'accès au niveau d'un Dashboard | [Dashboard Authorizations](https://docs.librenms.org/Extensions/Authorization/)  | 👍 |
+| Surveillances des métriques de bases comme CPU, RAM, NETWORK  | [Mem/CPU Information](https://docs.librenms.org/Developing/os/Mem-CPU-Information/)<br>[Entities processors](https://docs.librenms.org/Alerting/Entities/#processors)</br>  | 👍 |
+| Capacité d'agir sur des hôtes distants (gestion de services, récupération de log) |  [Logs Management](https://docs.librenms.org/API/Logs/) [API transport](https://docs.librenms.org/Alerting/Transports/Api/) <br>[Webhook script](https://chrisberkhout.com/blog/simple-webhook/)</br> <br>[Transport alert](https://www.reddit.com/r/LibreNMS/comments/mhf53h/alert_transport_to_run_a_python_script/)</br> | *~*  |
+| Publier des messages sur des réseaux sociaux |  [Telegram for LibreNMS](https://docs.librenms.org/Alerting/Transports/Telegram/) <br>[Microsoft Teams for LibreNMS](https://docs.librenms.org/Alerting/Transports/Microsoft-Teams/)</br> <br>[Discord for LibreNMS](https://docs.librenms.org/Alerting/Transports/Discord/)</br> <br>[Line API for LibreNMS](https://docs.librenms.org/Alerting/Transports/LINE-API/)</br> | 👍  |
+| Gestion de tickets (en s'appuyant sur un outil externe ni nécessaire) | [LibreNMS with GLPI](https://docs.librenms.org/Alerting/Transports/GLPI/) <br>[LibreNMS with Kayako Classic](https://docs.librenms.org/Alerting/Transports/Kayako-Classic/)</br> <br>[LibreNMS with Jira Rest API](https://docs.librenms.org/Alerting/Transports/Jira/)</br> | 👍  |
+| Possibilité de surveillance d'environnement conteneurisé | [Docker Stats - LibreNMS](https://docs.librenms.org/Extensions/Applications/Docker%20Stats/) | 👍  |
 
 # Configuration matériel du serveur
 
