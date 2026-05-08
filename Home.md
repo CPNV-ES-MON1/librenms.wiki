@@ -68,7 +68,10 @@ Source : https://docs.librenms.org/Installation/Install-LibreNMS/
 | Type recommandé        | x86_64 moderne     | Tout CPU récent convient (pas de contrainte spécifique) |
 
 ### Pourquoi 2 vCPU ?
-La documentation officielle LibreNMS indique 2 cœurs minimum pour 1 à 20 équipements. Le polling de 20 équipements en SNMP représente une charge négligeable, un seul cœur serait techniquement suffisant, mais 2 vCPU garantit une réactivité correcte de l'interface web en parallèle du polling.
+La documentation LibreNMS indique 2 cœurs minimum pour 1 à 20 équipements. Le polling de 20 équipements en SNMP représente une charge négligeable, un seul cœur serait techniquement suffisant, mais 2 vCPU garantit une réactivité correcte de l'interface web en parallèle du polling.
+
+* Exemples de configurations matérielles (communauté) : 
+https://docs.librenms.org/Support/Example-Hardware-Setup/
 
 ## Mémoire RAM 
 
@@ -174,8 +177,6 @@ Source extension php : https://github.com/librenms/librenms/blob/master/composer
 ## Références
 * Installation officielle LibreNMS : 
 https://docs.librenms.org/Installation/Install-LibreNMS/
-* Exemples de configurations matérielles (communauté) : 
-https://docs.librenms.org/Support/Example-Hardware-Setup/
 * Dépôt GitHub LibreNMS : 
 https://github.com/librenms/librenms
 * Forum communautaire : 
