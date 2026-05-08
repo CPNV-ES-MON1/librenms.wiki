@@ -162,13 +162,15 @@ Source extension php : https://github.com/librenms/librenms/blob/master/composer
 | Paramètre               | Valeur               | Note                                                             |
 |------------------------|----------------------|------------------------------------------------------------------|
 | OS                     | Ubuntu 22.04 LTS     |                                                                  |
-| Type de machine        | VM ou VPS            |                                       |
+| Type de machine        | VPS         |                                                                           |
 | CPU                    | 2 vCPU               | Identique au dev — charge très faible                            |
 | RAM                    | 4 Go                 | Marge confortable pour conditions réelles                        |
 | Disque                 | 30 Go SSD            | OS : 15 Go + données : 15 Go (marge incluse)                     |
 | Réseau                 | Accès SNMP UDP/161   | Joignabilité des équipements supervisés requise                  |
 | Équipements supervisés | < 20                 | Conditions proches de la production finale                        |
 | Services additionnels  | rrdcached            | Recommandé pour réduire les I/O                                  |
+
+RRDcached est un daemon (service qui tourne en arrière-plan) qui fait office de tampon entre LibreNMS et les fichiers RRD.
 
 ## Références
 * Dépôt GitHub LibreNMS : 
