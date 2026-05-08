@@ -23,7 +23,7 @@ LibreNMS possède une interface assez simple d’utilisation mais ce n’est pas
 | Critère | Source | Evaluation |
 |-----------|-----------|-----------|
 | Self-hosting sur une distribution Linux  | [LibreNMS Installation](https://docs.librenms.org/Installation/Install-LibreNMS/#prepare-linux-server)  | 👍 |
-| Licence complète jusqu'à la fin du module4  | [LibreNMS Licence](https://github.com/librenms/librenms#license)  | 👍 |
+| Licence complète jusqu'à la fin du module  | [LibreNMS Licence](https://github.com/librenms/librenms#license)  | 👍 |
 | Dispose d'un agent pour Linux |  [Check_MK Agent for Linux](https://docs.librenms.org/Extensions/Agent-Setup/#linux-bsd)| 👍  |
 | Dispose d'un agent pour Windows | [Check_MK Agent for Windows](https://docs.librenms.org/Extensions/Agent-Setup/#windows) | 👍  |
 
