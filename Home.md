@@ -68,9 +68,8 @@ Source : https://docs.librenms.org/Installation/Install-LibreNMS/
 | Type recommandé        | x86_64 moderne     | Tout CPU récent convient (pas de contrainte spécifique) |
 
 ### Pourquoi 2 vCPU ?
-La documentation LibreNMS indique 2 cœurs minimum pour 1 à 20 équipements. Le polling de 20 équipements en SNMP représente une charge négligeable, un seul cœur serait techniquement suffisant, mais 2 vCPU garantit une réactivité correcte de l'interface web en parallèle du polling.
-
-* Exemples de configurations matérielles (communauté) : 
+La documentation LibreNMS indique 2 cœurs minimum pour 1 à 20 équipements. Le polling de 20 équipements en SNMP représente une charge négligeable, un seul cœur serait techniquement suffisant, mais 2 vCPU garantit une réactivité correcte de l'interface web en parallèle 
+Exemples de configurations matérielles (communauté) : 
 https://docs.librenms.org/Support/Example-Hardware-Setup/
 
 ## Mémoire RAM 
@@ -86,6 +85,8 @@ https://docs.librenms.org/Support/Example-Hardware-Setup/
 
 ### Ram retenue : 4GO
 La documentation LibreNMS recommande 4 Go pour 1 à 20 équipements. Avec notre périmètre, la consommation réelle tourne autour de 2 à 2,5 Go, les 4 Go offrent une marge confortable pour les pics de charge (polling simultané, requêtes web, mises à jour).
+Exemples de configurations matérielles (communauté) : 
+https://docs.librenms.org/Support/Example-Hardware-Setup/
 
 ## Espace disque
 Le stockage se répartit en trois zones fonctionnelles : le système d'exploitation, l'application LibreNMS, et les données (base de données MariaDB + fichiers RRD des métriques).
@@ -107,6 +108,8 @@ Le stockage se répartit en trois zones fonctionnelles : le système d'exploitat
 
 ### Disque retenu
 30 GO SSD pour le staging. Pour le développement, 20 Go suffisent (HDD acceptable). Le SSD est conseillé par la communauté LibreNMS dès que possible, indépendamment du volume de données.
+Exemples de configurations matérielles (communauté) : 
+https://docs.librenms.org/Support/Example-Hardware-Setup/
 
 ## Dépendances logicielles 
 ### Stack principale
@@ -123,6 +126,8 @@ Le stockage se répartit en trois zones fonctionnelles : le système d'exploitat
 | Net-SNMP  | 5.7+         | Polling des équipements (SNMP v1/v2c/v3)           |
 | Git       | —            | Téléchargement et mises à jour de LibreNMS         |
 | Composer  | —            | Gestion des dépendances PHP (vendor/)              |
+
+https://docs.librenms.org/Installation/Install-LibreNMS/#__tabbed_1_1
 
 ### Extension php requises
 Ces extensions sont vérifiées automatiquement par le script validate.php de LibreNMS. Elles doivent toutes être présentes avant l'installation.
@@ -155,7 +160,7 @@ Source extension php : https://github.com/librenms/librenms/blob/master/composer
 | Paramètre               | Valeur              | Note                                                        |
 |------------------------|---------------------|-------------------------------------------------------------|
 | OS                     | Ubuntu 22.04 LTS    |                                                             |
-| Type de machine        | VM locale           | VirtualBox, VMware, Proxmox ou WSL2                         |
+| Type de machine        | VM locale           | ProxMox                                                     |
 | CPU                    | 2 vCPU              | Minimum recommandé officiel                                 |
 | RAM                    | 4 Go                | Recommandation officielle pour < 20 équipements             |
 | Disque                 | 20 Go (HDD ou SSD)  | OS : 15 Go + données : 5 Go                                 |
@@ -166,7 +171,7 @@ Source extension php : https://github.com/librenms/librenms/blob/master/composer
 | Paramètre               | Valeur               | Note                                                             |
 |------------------------|----------------------|------------------------------------------------------------------|
 | OS                     | Ubuntu 22.04 LTS     |                                                                  |
-| Type de machine        | VM ou VPS            | Proxmox, cloud, bare metal                                       |
+| Type de machine        | VM ou VPS            |                                       |
 | CPU                    | 2 vCPU               | Identique au dev — charge très faible                            |
 | RAM                    | 4 Go                 | Marge confortable pour conditions réelles                        |
 | Disque                 | 30 Go SSD            | OS : 15 Go + données : 15 Go (marge incluse)                     |
@@ -175,8 +180,6 @@ Source extension php : https://github.com/librenms/librenms/blob/master/composer
 | Services additionnels  | rrdcached            | Recommandé pour réduire les I/O                                  |
 
 ## Références
-* Installation officielle LibreNMS : 
-https://docs.librenms.org/Installation/Install-LibreNMS/
 * Dépôt GitHub LibreNMS : 
 https://github.com/librenms/librenms
 * Forum communautaire : 
