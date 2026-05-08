@@ -100,14 +100,12 @@ Le stockage se répartit en trois zones fonctionnelles : le système d'exploitat
 | Base de données               | /var/lib/mysql         | 5 Go          | Faible volume pour < 20 équipements               |
 | Fichiers RRD (métriques)      | /opt/librenms/rrd      | 5 Go          | ~200–500 Mo réels pour 20 équipements             |
 | Marge / swap                  | —                      | 2 Go          | Swap et espace de manœuvre                        |
-| TOTAL                         | —                      | ~30 Go        | Confortable pour le périmètre projet              |
+| TOTAL                         | —                      | ~60 Go        | Confortable pour le périmètre projet              |
 
 ### Type de stockage
 * Développement : HDD ou SSD, aucune contrainte à cette échelle.
 * Staging : SSD recommandé, RRDtool effectue des écritures aléatoires fréquentes, un SSD améliore la réactivité même pour peu d'équipements.
 
-### Disque retenu
-30 GO SSD pour le staging. Pour le développement, 20 Go suffisent (HDD acceptable). Le SSD est conseillé par la communauté LibreNMS dès que possible, indépendamment du volume de données.
 Exemples de configurations matérielles (communauté) : 
 https://docs.librenms.org/Support/Example-Hardware-Setup/
 
@@ -154,7 +152,7 @@ Source extension php : https://github.com/librenms/librenms/blob/master/composer
 | Type de machine        | VM locale           | ProxMox                                                     |
 | CPU                    | 2 vCPU              | Minimum recommandé officiel                                 |
 | RAM                    | 4 Go                | Recommandation officielle pour < 20 équipements             |
-| Disque                 | 20 Go (HDD ou SSD)  | OS : 15 Go + données : 5 Go                                 |
+| Disque                 | 60GO SSD ou HDD     |                                                             |
 | Réseau                 | NAT + SSH           | Accès SSH depuis l'hôte                                     |
 | Équipements supervisés | < 20                | Tests fonctionnels uniquement                               |
 
@@ -165,7 +163,7 @@ Source extension php : https://github.com/librenms/librenms/blob/master/composer
 | Type de machine        | VPS         |                                                                           |
 | CPU                    | 2 vCPU               | Identique au dev — charge très faible                            |
 | RAM                    | 4 Go                 | Marge confortable pour conditions réelles                        |
-| Disque                 | 30 Go SSD            | OS : 15 Go + données : 15 Go (marge incluse)                     |
+| Disque                 | 60 Go SSD            |                                                                  |
 | Réseau                 | Accès SNMP UDP/161   | Joignabilité des équipements supervisés requise                  |
 | Équipements supervisés | < 20                 | Conditions proches de la production finale                        |
 | Services additionnels  | rrdcached            | Recommandé pour réduire les I/O                                  |
