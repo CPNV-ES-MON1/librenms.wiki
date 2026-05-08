@@ -84,7 +84,7 @@ https://docs.librenms.org/Support/Example-Hardware-Setup/
 | TOTAL                | ~2,5 Go utilisés | Marge confortable avec 4 Go           |
 
 ### Ram retenue : 4GO
-La documentation LibreNMS recommande 4 Go pour 1 à 20 équipements. Avec notre périmètre, la consommation réelle tourne autour de 2 à 2,5 Go, les 4 Go offrent une marge confortable pour les pics de charge (polling simultané, requêtes web, mises à jour).
+La documentation LibreNMS recommande 4 Go pour 1 à 20 équipements.
 Exemples de configurations matérielles (communauté) : 
 https://docs.librenms.org/Support/Example-Hardware-Setup/
 
@@ -143,15 +143,6 @@ Ces extensions sont vérifiées automatiquement par le script validate.php de Li
 | session             | Gestion des sessions utilisateurs dans l'interface web       |
 | simplexml + xml     | Parsing des MIB SNMP et des réponses XML                     |
 | zlib                | Compression des données échangées                            |
-
-### Extensions php optionnels 
-
-| Extension | Utilité                                              | Priorité       |
-|-----------|------------------------------------------------------|----------------|
-| posix     | Gestion des processus UNIX du dispatcher de polling  | Recommandée    |
-| memcached | Cache des sessions et requêtes fréquentes            | Optionnelle    |
-| gmp       | Calculs réseau IPv6 et BGP                           | Optionnelle    |
-| ldap      | Authentification via Active Directory/LDAP          | Selon besoin   |
 
 Source extension php : https://github.com/librenms/librenms/blob/master/composer.json
 
