@@ -41,7 +41,7 @@ LibreNMS possède une interface assez simple d’utilisation mais ce n’est pas
 # Configuration matériel du serveur
 
 ## Introduction et périmètre du projet
-Ce document décrit la configuration matérielle et logicielle de la machine qui hébergera LibreNMS dans le cadre de notre projet. Le périmètre est volontairement restreint : moins de 20 équipements réseau supervisés. Les spécifications sont donc dimensionnées au plus juste, sans surprovisionnement inutile.
+Cette partie décrit la configuration matérielle et logicielle de la machine qui hébergera LibreNMS dans le cadre de notre projet. Le périmètre est volontairement restreint : moins de 20 équipements réseau supervisés. Les spécifications sont donc dimensionnées au plus juste, sans surprovisionnement inutile.
 
 LibreNMS s'appuie sur une stack LEMP (Linux, Nginx, MariaDB, PHP), complétée par RRDtool pour le stockage des métriques de performance et un scheduler pour le polling SNMP périodique.
 
