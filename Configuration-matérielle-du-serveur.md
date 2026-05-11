@@ -19,8 +19,8 @@
 | SNMP          | Net-SNMP 5.7+                 |
 
 []
-## [Required PHP Extensions] (https://github.com/librenms/librenms/blob/a60af7ae/composer.json#L16-L83)
+## [Required PHP Extensions](https://github.com/librenms/librenms/blob/a60af7ae/composer.json#L16-L83)
 
-curl gd json mbstring pcre pdo session simplexml xml zlib
+****curl gd json mbstring pcre pdo session simplexml xml zlib
 
 
