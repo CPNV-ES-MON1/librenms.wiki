@@ -1,2 +1,9 @@
-# Architecture logicielle
-<img width="1132" height="826" alt="diagram-export-08 05 2026-10_36_33" src="https://github.com/user-attachments/assets/2074be19-b562-49ba-9f7a-a58dfbf0d7d4" />
+# 👋 Bienvenue sur le Wiki
+
+Bienvenue sur le wiki dédié au projet de mise en place de l’outil LibreNMS.
+
+Ce wiki centralise toute la documentation liée au choix de l'outil, au fonctionnement de l'outil et à la configuration de l'outil
+
+L’objectif de ce projet est de mettre en place une infrastructure de monitoring fiable permettant de suivre l’état des équipements, d’anticiper les incidents et d’améliorer la visibilité globale du réseau.
+
+Bonne consultation !
