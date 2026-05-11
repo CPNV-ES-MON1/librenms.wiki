@@ -3,7 +3,7 @@
 Installation complète de stack LEMP documentée sur Ubuntu 24.04 (Nginx + MySQL/MariaDB + PHP-FPM) :
 https://docs.vultr.com/how-to-install-nginx-mysql-php-lemp-stack-on-ubuntu-24-04
 https://rafftechnologies.com/learn/tutorials/set-up-lemp-stack-ubuntu-24-04
-https://massivegrid.com/blog/lemp-stack-ubuntu-24-04/?
+https://massivegrid.com/blog/lemp-stack-ubuntu-24-04/
 
 Meilleur OS pour un stack LEMP : 
 https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu#which-ubuntu-version-should-i-use-for-lemp
