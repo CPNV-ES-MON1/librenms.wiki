@@ -1,5 +1,3 @@
-# Choix du produit
-
 ## Critères
 ### Qualité de la documentation vs la communauté
 Le portail officiel offre de nombreuses sources comme:
