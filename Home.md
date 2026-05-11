@@ -1,4 +1,4 @@
-# 👋 Bienvenue sur le Wiki
+Bienvenue sur le Wiki
 
 Bienvenue sur le wiki dédié au projet de mise en place de l’outil LibreNMS.
 
