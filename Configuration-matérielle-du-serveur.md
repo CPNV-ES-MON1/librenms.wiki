@@ -1,5 +1,3 @@
-# Configuration matérielle du serveur
-
 ## OS : Ubuntu 24.04
 
 Installation complète de stack LEMP documentée sur Ubuntu 24.04 (Nginx + MySQL/MariaDB + PHP-FPM) :
