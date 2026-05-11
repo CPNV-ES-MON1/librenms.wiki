@@ -2,7 +2,7 @@
 
 ## OS : Ubuntu 24.04
 
-### [Installation complète de stack LEMP documentée sur Ubuntu 24.04 (Nginx + MySQL/MariaDB + PHP-FPM)](https://docs.vultr.com/how-to-install-nginx-mysql-php-lemp-stack-on-ubuntu-24-04?utm_source=chatgpt.com)[Plusieurs liens](https://rafftechnologies.com/learn/tutorials/set-up-lemp-stack-ubuntu-24-04?utm_source=chatgpt.com)
+[Installation complète de stack LEMP documentée sur Ubuntu 24.04 (Nginx + MySQL/MariaDB + PHP-FPM)](https://docs.vultr.com/how-to-install-nginx-mysql-php-lemp-stack-on-ubuntu-24-04?utm_source=chatgpt.com)[Plusieurs liens](https://rafftechnologies.com/learn/tutorials/set-up-lemp-stack-ubuntu-24-04?utm_source=chatgpt.com)
 
 []
 ### [Version moderne des composants](https://computingforgeeks.com/ubuntu-2404-vs-2204-comparison/?utm_source=chatgpt.com)
