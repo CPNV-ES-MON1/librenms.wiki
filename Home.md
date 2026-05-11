@@ -7,6 +7,7 @@ Le portail officiel offre de nombreuses sources comme:
 * [Lien vers le github du projet](https://github.com/librenms/librenms/issues)
 * [Lien vers la documentation du produit](https://docs.librenms.org/)
 * [Lien vers le discord du projet](https://discord.gg/librenms)
+* [Lien vers un problème résolu par la communauté](https://community.librenms.org/t/librenms-azure-sso-stops-working-after-some-time-microsoft-driver-not-supported/29183)
 
 ### Mise à jour récente
 Le produit est souvent mis à jour sur GitHub [pratiquement 1 commit par jour](https://github.com/librenms/librenms/commits/master/) et il possède également des [releases récentes](https://github.com/librenms/librenms/releases/tag/26.4.1) qui sont donc des versions «stables du produit».
