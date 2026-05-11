@@ -1,6 +1,13 @@
 # Configuration matérielle du serveur
 
-Hardware Requirement 
+[Hardware Requirement ](https://deepwiki.com/librenms/librenms/1.1-system-requirements-and-installation#hardware-requirements)
+| Devices | CPU       | Memory | Storage |
+| ------- | --------- | ------ | ------- |
+| 1-20    | 2+ Cores  | 4GB+   | 20GB+   |
+| 20-200  | 4+ Cores  | 8GB+   | 50GB+   |
+| 200-500 | 8+ Cores  | 16GB+  | 100GB+  |
+| 500+    | 16+ Cores | 32GB+  | 200GB+  |
+
 
 
 
