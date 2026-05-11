@@ -1,4 +1,13 @@
-### Extension php requises
+# Configuration matérielle du serveur
+
+Hardware Requirement 
+
+
+
+
+## 
+
+## Extension php requises
 Ces extensions sont vérifiées automatiquement par le script validate.php de LibreNMS. Elles doivent toutes être présentes avant l'installation.
 
 | Extension PHP        | Utilité concrète                                              |
