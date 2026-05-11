@@ -7,11 +7,16 @@ https://docs.vultr.com/how-to-install-nginx-mysql-php-lemp-stack-on-ubuntu-24-04
 https://rafftechnologies.com/learn/tutorials/set-up-lemp-stack-ubuntu-24-04?utm_source=chatgpt.com
 https://massivegrid.com/blog/lemp-stack-ubuntu-24-04/?utm_source=chatgpt.com
 
+Meilleur OS pour un stack LEMP : 
+https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu#which-ubuntu-version-should-i-use-for-lemp
+
 Version moderne des composants
 Ubuntu 24.04 inclut des versions récentes importantes :
 PHP plus récent (meilleure performance + sécurité)
 Kernel Linux plus récent (meilleure gestion I/O et réseau)
 Stack système plus optimisé
+
+https://massivegrid.com/blog/ubuntu-22-04-vs-24-04-vps/
 
 Pour un LEMP, ça veut dire :
 PHP-FPM plus rapide (Pour faire le lien plus rapide entre le serveur web et le code php)
