@@ -7,7 +7,11 @@ Le portail officiel offre de nombreuses sources comme:
 * [Lien vers le github du projet](https://github.com/librenms/librenms/issues)
 * [Lien vers la documentation du produit](https://docs.librenms.org/)
 * [Lien vers le discord du projet](https://discord.gg/librenms)
-* [Lien vers un problème résolu par la communauté](https://community.librenms.org/t/librenms-azure-sso-stops-working-after-some-time-microsoft-driver-not-supported/29183)
+
+Voici quelques liens vers des problèmes de la communauté qui ont été résolu :
+* [Azure SSO Issue](https://community.librenms.org/t/librenms-azure-sso-stops-working-after-some-time-microsoft-driver-not-supported/29183)
+* [Transport input field missing](https://community.librenms.org/t/no-transports-input-field-when-editing-alert-rule/29227)
+* [PHP Error Issue](https://community.librenms.org/t/solved-php-error-null-parameter/29056)</br>
 
 ### Mise à jour récente
 Le produit est souvent mis à jour sur GitHub [pratiquement 1 commit par jour](https://github.com/librenms/librenms/commits/master/) et il possède également des [releases récentes](https://github.com/librenms/librenms/releases/tag/26.4.1) qui sont donc des versions «stables du produit».
