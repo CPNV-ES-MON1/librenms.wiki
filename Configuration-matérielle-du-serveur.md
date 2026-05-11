@@ -1,5 +1,22 @@
 # Configuration matérielle du serveur
 
+## OS : Ubuntu 24.04
+
+### [Installation complète de stack LEMP documentée sur Ubuntu 24.04 (Nginx + MySQL/MariaDB + PHP-FPM)](https://docs.vultr.com/how-to-install-nginx-mysql-php-lemp-stack-on-ubuntu-24-04?utm_source=chatgpt.com)[Plusieurs liens](https://rafftechnologies.com/learn/tutorials/set-up-lemp-stack-ubuntu-24-04?utm_source=chatgpt.com)
+
+[]
+### [Version moderne des composants](https://computingforgeeks.com/ubuntu-2404-vs-2204-comparison/?utm_source=chatgpt.com)
+Ubuntu 24.04 inclut des versions récentes importantes :
+PHP plus récent (meilleure perf + sécurité)
+Kernel Linux plus récent (meilleure gestion I/O et réseau)
+Stack système plus optimisé
+
+Pour un LEMP, ça veut dire :
+PHP-FPM plus rapide (Pour faire le lien plus rapide entre le serveur web et le code php
+meilleure gestion mémoire
+meilleures perfs réseau (Nginx)
+
+
 ## [Hardware Requirement ](https://deepwiki.com/librenms/librenms/1.1-system-requirements-and-installation#hardware-requirements)
 | Devices | CPU       | Memory | Storage |
 | ------- | --------- | ------ | ------- |
@@ -18,7 +35,6 @@
 | RRDtool       | 1.4+                          |
 | SNMP          | Net-SNMP 5.7+                 |
 
-[]
 ## [Required PHP Extensions](https://github.com/librenms/librenms/blob/a60af7ae/composer.json#L16-L83)
 
 Commande : curl gd json mbstring pcre pdo session simplexml xml zlib
