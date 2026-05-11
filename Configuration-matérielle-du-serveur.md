@@ -21,6 +21,8 @@
 []
 ## [Required PHP Extensions](https://github.com/librenms/librenms/blob/a60af7ae/composer.json#L16-L83)
 
-****curl gd json mbstring pcre pdo session simplexml xml zlib
+Commande : curl gd json mbstring pcre pdo session simplexml xml zlib
+
+
 
 
