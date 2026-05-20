@@ -1,4 +1,5 @@
-<img width="1132" height="826" alt="diagram-export-08 05 2026-10_36_33" src="https://github.com/user-attachments/assets/2074be19-b562-49ba-9f7a-a58dfbf0d7d4" />
+
+<img width="936" height="719" alt="diagram-export-20 05 2026-14_55_52" src="https://github.com/user-attachments/assets/4ecc0816-9119-44b6-b81d-c8669eca41ab" />
 
 | Name | IP Address       | Services | Open Ports |
 | ------- | --------- | ------ | ------- |
