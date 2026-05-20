@@ -3,7 +3,7 @@
 
 | Name | OS       | Services | Open Ports |
 | ------- | --------- | ------ | ------- |
-| MON-SRV-LIN    | Ubuntu 24  | PHP, Mariadb, Nginx| 6556, 80   |
+| MON-SRV-LIN    | Ubuntu 24.04  | PHP 8.3, Mariadb, Nginx| 6556, 80   |
 | MON-CLI-LIN  | Debian 13  | Check-MK Agent  | 6556 |
 | MON-CLI-WIN  | Windows Server 2025  | Check-MK Agent  | 6556 |
 | API-GATEWAY  | Debian 13  | Check-MK Agent  | 6556 |
