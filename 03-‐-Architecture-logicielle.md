@@ -2,8 +2,9 @@
 
 | Name | IP Address       | Services | Open Ports |
 | ------- | --------- | ------ | ------- |
-| 1-20    | 2+ Cores  | 4GB+   | 20GB+   |
-| 20-200  | 4+ Cores  | 8GB+   | 50GB+   |
+| MON-SRV-LIN    | 10.0.2.10  | PHP  | 6556, 80   |
+| MON-CLI-LIN  | 10.0.2.11  | Check-MK Agent  | 6556 |
+| MON-CLI-WIN  | 10.0.2.12  | Check-MK Agent  | 6556 |
 
 Ouvrir port 6556 pour l'agent : https://docs.librenms.org/Extensions/Agent-Setup/
 
