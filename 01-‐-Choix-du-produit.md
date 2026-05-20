@@ -40,3 +40,9 @@ LibreNMS possède une interface assez simple d’utilisation mais ce n’est pas
 | Publier des messages sur des réseaux sociaux |  [Telegram for LibreNMS](https://docs.librenms.org/Alerting/Transports/Telegram/) <br>[Microsoft Teams for LibreNMS](https://docs.librenms.org/Alerting/Transports/Microsoft-Teams/)</br> <br>[Discord for LibreNMS](https://docs.librenms.org/Alerting/Transports/Discord/)</br> <br>[Line API for LibreNMS](https://docs.librenms.org/Alerting/Transports/LINE-API/)</br> | 👍  |
 | Gestion de tickets (en s'appuyant sur un outil externe ni nécessaire) | [LibreNMS with GLPI](https://docs.librenms.org/Alerting/Transports/GLPI/) <br>[LibreNMS with Kayako Classic](https://docs.librenms.org/Alerting/Transports/Kayako-Classic/)</br> <br>[LibreNMS with Jira Rest API](https://docs.librenms.org/Alerting/Transports/Jira/)</br> | 👍  |
 | Possibilité de surveillance d'environnement conteneurisé | [Docker Stats - LibreNMS](https://docs.librenms.org/Extensions/Applications/Docker%20Stats/) | 👍  |
+
+## Discussion avec un utilisateur de la communauté :
+J'ai discuté avec un utilisateur de la communauté pour demander s'il était possible d'agir sur des services d'hôtes distants.
+
+<img width="800" height="419" alt="image (3)" src="https://github.com/user-attachments/assets/c9623d20-df96-4b76-b2b3-12d48c77adfa" />
+
