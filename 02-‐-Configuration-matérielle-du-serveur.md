@@ -40,7 +40,9 @@ Meilleure performance réseau (Nginx)
 | RRDtool       | 1.4+                          |
 | SNMP          | Net-SNMP 5.7+                 |
 
-[RDDTools](https://rrdtool.org/rrdtool/doc/rrdtool.en.html) : "It lets you log and analyze the data you gather from all kinds of data-sources (DS)."
+[C'est quoi RDDTools](https://rrdtool.org/rrdtool/doc/rrdtool.en.html) : "Il vous permet d’enregistrer et d’analyser les données que vous collectez à partir de toutes sortes de sources de données."
+
+[C'est quoi SNMP](https://www.fortinet.com/fr/resources/cyberglossary/simple-network-management-protocol)
 
 ## [Required PHP Extensions](https://github.com/librenms/librenms/blob/a60af7ae/composer.json#L16-L83)
 
