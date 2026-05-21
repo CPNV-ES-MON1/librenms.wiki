@@ -74,6 +74,11 @@ RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Pl
 | [GLPI](https://github.com/glpi-project/glpi/releases/)| 11.0.7                |
 
 
+| Devices | CPU       | Memory | Storage |
+| ------- | --------- | ------ | ------- |
+| 1-20    | 4 Cores  | 8GB   | 40GB   |
+
+
 
 
 
