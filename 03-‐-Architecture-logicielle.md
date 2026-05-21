@@ -3,7 +3,7 @@
 
 | Name | IP Address | OS | Services | Open Ports |
 | ---- | ---------- | -- | -------- | ---------- |
-| MON-SRV-LIN    | 10.0.2.10 | Ubuntu 24.04  | LibreNMS 26.1.1<br>Glpi 11.0<br>PHP 8.3<br>Mariadb 10.11<br>Nginx| 80<br>6556   |
+| MON-SRV-LIN    | 10.0.2.10 | Ubuntu 24.04  | LibreNMS 26.1.1<br>Glpi 11.0<br>PHP 8.3<br>Mariadb 10.11<br>Nginx 1.24| 80<br>6556   |
 | MON-CLI-LIN  | 10.0.2.11 | Debian 13  | Check-MK Agent  | 6556 |
 | MON-CLI-WIN  | 10.0.2.12 | Windows Server 2025  | Check-MK Agent  | 6556 |
 | API-GATEWAY  | 10.0.2.13 | Debian 13  | Check-MK Agent  | 6556 |
@@ -21,3 +21,5 @@ Version PHP pour Ubuntu 24.04 : https://doc.ubuntu-fr.org/php
 Prérequis GLPI : https://www.it-connect.fr/installation-pas-a-pas-de-glpi-10-sur-debian-12/
 
 Transport telegram : https://docs.librenms.org/Alerting/Transports/Telegram/
+
+Version nginx : https://rafftechnologies.com/learn/tutorials/install-nginx-ubuntu-24-04
