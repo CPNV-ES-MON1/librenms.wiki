@@ -10,4 +10,6 @@
 
 Ouvrir port 6556 pour l'agent : https://docs.librenms.org/Extensions/Agent-Setup/
 
-Ouvrir le port 80 pour l'interface web "Configure Web server" : https://docs.librenms.org/Installation/Install-LibreNMS/?utm_source=chatgpt.com#configure-php-fpm 
+Ouvrir le port 80 pour l'interface web "Configure Web server" : https://docs.librenms.org/Installation/Install-LibreNMS/?utm_source=chatgpt.com#configure-php-fpm
+
+Choisir la release de libreNMS : https://docs.librenms.org/General/Releases/
