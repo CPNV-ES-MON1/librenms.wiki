@@ -48,6 +48,10 @@ Meilleure performance réseau (Nginx)
 
 Commande : curl gd json mbstring pcre pdo session simplexml xml zlib
 
+## GLPI
+RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Plan on 4 GB of RAM once the inventory agent starts pushing hardware data into the database and the helpdesk sees real ticket volume.
+[ComputinForGeeks](https://computingforgeeks.com/how-to-install-glpi-on-ubuntu-linux/#google_vignette)
+
 
 
 
