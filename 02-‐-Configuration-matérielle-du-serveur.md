@@ -54,6 +54,8 @@ Commande : curl gd json mbstring pcre pdo session simplexml xml zlib
 RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Plan on 4 GB of RAM once the inventory agent starts pushing hardware data into the database and the helpdesk sees real ticket volume.
 [ComputinForGeeks](https://computingforgeeks.com/how-to-install-glpi-on-ubuntu-linux/#google_vignette)
 
+[Storage](https://docs.klutch.sh/guides/open-source-software/glpi/#:~:text=Plugin%20configurations-,Recommended%20Volume%20Sizes,Small%20Organization%20(%3C%20100%20users)%3A%2010%2D20%20GB,-Medium%20Organization%20(100) : 10-20GB Minimum for a small organization
+
 
 | Minimum version|
 | ------------- |
