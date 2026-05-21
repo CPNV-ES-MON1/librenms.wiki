@@ -52,7 +52,15 @@ Commande : curl gd json mbstring pcre pdo session simplexml xml zlib
 RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Plan on 4 GB of RAM once the inventory agent starts pushing hardware data into the database and the helpdesk sees real ticket volume.
 [ComputinForGeeks](https://computingforgeeks.com/how-to-install-glpi-on-ubuntu-linux/#google_vignette)
 
+
+| Minimum version|
+| ------------- |
+| [PHP](https://glpi-install-fr.readthedocs.io/fr/latest/prerequisites.html#:~:text=module%20is%20required.-,PHP,8.2,-Note)           |
+| [MySQL/MariaDB](https://glpi-install-fr.readthedocs.io/fr/latest/prerequisites.html#:~:text=about%20session%20configuration.-,Base%20de%20donn%C3%A9es,10.6,-Note) |
+
 [Extension requise pour GLPI](https://glpi-install-fr.readthedocs.io/fr/latest/prerequisites.html#:~:text=Extensions%20obligatoires,OAuth%202.0%20authentication.)
+
+
 
 
 
