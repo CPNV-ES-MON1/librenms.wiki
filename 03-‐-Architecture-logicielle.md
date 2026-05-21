@@ -1,5 +1,5 @@
 
-<img width="936" height="719" alt="diagram-export-20 05 2026-14_55_52" src="https://github.com/user-attachments/assets/4ecc0816-9119-44b6-b81d-c8669eca41ab" />
+<img width="936" height="658" alt="diagram-export-21 05 2026-09_19_38" src="https://github.com/user-attachments/assets/976859fa-08a8-4c43-9ec1-b1b998bf4e4c" />
 
 | Name | OS       | Services | Open Ports |
 | ------- | --------- | ------ | ------- |
@@ -19,3 +19,5 @@ Stable version pour Mariadb : https://linuxsecurity.com/howtos/secure-my-webserv
 Version PHP pour Ubuntu 24.04 : https://doc.ubuntu-fr.org/php
 
 Prérequis GLPI : https://www.it-connect.fr/installation-pas-a-pas-de-glpi-10-sur-debian-12/
+
+Transport telegram : https://docs.librenms.org/Alerting/Transports/Telegram/
