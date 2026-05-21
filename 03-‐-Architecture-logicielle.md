@@ -3,7 +3,7 @@
 
 | Name | OS       | Services | Open Ports |
 | ------- | --------- | ------ | ------- |
-| MON-SRV-LIN    | Ubuntu 24.04  | LibreNMS 26.1.1, Glpi 11.0, PHP 8.3, Mariadb 10.11, Nginx| 6556, 80   |
+| MON-SRV-LIN    | Ubuntu 24.04  | LibreNMS 26.1.1<br>Glpi 11.0<br>PHP 8.3<br>Mariadb 10.11<br>Nginx| 80<br>6556   |
 | MON-CLI-LIN  | Debian 13  | Check-MK Agent  | 6556 |
 | MON-CLI-WIN  | Windows Server 2025  | Check-MK Agent  | 6556 |
 | API-GATEWAY  | Debian 13  | Check-MK Agent  | 6556 |
