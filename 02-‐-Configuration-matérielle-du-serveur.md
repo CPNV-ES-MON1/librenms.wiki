@@ -69,6 +69,7 @@ RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Pl
 | Python        | 3.6                          |
 | RRDtool       | 1.4                          |
 | SNMP          | Net-SNMP 5.7                 |
+| GLPI| 11.0.7                |
 
 
 
