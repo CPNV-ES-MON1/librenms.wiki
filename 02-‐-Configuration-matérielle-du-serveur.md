@@ -64,12 +64,14 @@ RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Pl
 | Service | Version               |
 | ------------- | ----------------------------- |
 | PHP           | 8.3                          |
-| MySQL/MariaDB | 10.6                        |
-| Web Server    | NGINX |
-| Python        | 3.6                          |
-| RRDtool       | 1.4                          |
+| MariaDB | 10.11                        |
+| Web Server    | NGINX 1.24 |
+| Python        | 3.12                          |
+| RRDtool       | 1.7.2                          |
 | SNMP          | Net-SNMP 5.7                 |
-| GLPI| 11.0.7                |
+| [GLPI](https://github.com/glpi-project/glpi/releases/)| 11.0.7                |
+
+
 
 
 
