@@ -21,7 +21,7 @@ PHP-FPM plus rapide (Pour faire le lien plus rapide entre le serveur web et le c
 Meilleure gestion mémoire
 Meilleure performance réseau (Nginx)
 
-[Storage Requirement](https://ubuntu.com/server/docs/reference/installation/system-requirements/#:~:text=Storage,of%20those%20scenarios%3A) : 5GB Minimum
+[Storage & Ram Requirement](https://ubuntu.com/server/docs/reference/installation/system-requirements/#:~:text=Storage,of%20those%20scenarios%3A) : 5GB Minimum & 1.5GB Ram 
 
 
 ## [Hardware Requirement ](https://deepwiki.com/librenms/librenms/1.1-system-requirements-and-installation#hardware-requirements)
@@ -80,7 +80,7 @@ RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Pl
 
 | Devices | CPU       | Memory | Storage |
 | ------- | --------- | ------ | ------- |
-| 1-20    | 4 Cores  | 8GB   | 40GB   |
+| 1-20    | 4 Cores  | 10GB   | 40GB   |
 
 
 
