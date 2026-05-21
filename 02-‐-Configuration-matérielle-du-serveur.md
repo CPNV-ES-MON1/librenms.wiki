@@ -61,7 +61,7 @@ RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Pl
 [Extension requise pour GLPI](https://glpi-install-fr.readthedocs.io/fr/latest/prerequisites.html#:~:text=Extensions%20obligatoires,OAuth%202.0%20authentication.)
 
 ## Décision finale
-| Requirement   | Version               |
+| Service | Version               |
 | ------------- | ----------------------------- |
 | PHP           | 8.3                          |
 | MySQL/MariaDB | 10.6                        |
