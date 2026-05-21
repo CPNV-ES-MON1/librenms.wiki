@@ -26,4 +26,4 @@ Version nginx : https://rafftechnologies.com/learn/tutorials/install-nginx-ubunt
 
 Version Python : https://linuxize.com/post/how-to-install-python-on-ubuntu-24-04/
 
-Version rrdtools : https://www.ubuntuupdates.org/package/core/noble/universe/base/rrdtool?utm_source=chatgpt.com
+Version rrdtools : https://www.ubuntuupdates.org/package/core/noble/universe/base/rrdtool
