@@ -49,6 +49,8 @@ Meilleure performance réseau (Nginx)
 Commande : curl gd json mbstring pcre pdo session simplexml xml zlib
 
 ## GLPI
+[LEMP](https://deepwiki.com/glpi-project/glpi/1.1-installation-and-setup#:~:text=for%20existing%20installations.-,System%20Requirements,standard%20LAMP/LEMP%20stack%20with%20specific%20PHP%20extensions%20and%20database%20configurations.,-PHP%20Requirements) : OK 
+
 RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Plan on 4 GB of RAM once the inventory agent starts pushing hardware data into the database and the helpdesk sees real ticket volume.
 [ComputinForGeeks](https://computingforgeeks.com/how-to-install-glpi-on-ubuntu-linux/#google_vignette)
 
