@@ -1,14 +1,14 @@
 ## OS : Ubuntu 24.04
 
 Installation complète de stack LEMP documentée sur Ubuntu 24.04 (Nginx + MySQL/MariaDB + PHP-FPM) :
-https://docs.vultr.com/how-to-install-nginx-mysql-php-lemp-stack-on-ubuntu-24-04
-https://rafftechnologies.com/learn/tutorials/set-up-lemp-stack-ubuntu-24-04
-https://massivegrid.com/blog/lemp-stack-ubuntu-24-04/
+[Vultr](https://docs.vultr.com/how-to-install-nginx-mysql-php-lemp-stack-on-ubuntu-24-04)
+[Raff](https://rafftechnologies.com/learn/tutorials/set-up-lemp-stack-ubuntu-24-04)
+[massiveGrid](https://massivegrid.com/blog/lemp-stack-ubuntu-24-04/)
 
 Meilleur version pour un stack LEMP : 
-https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu#which-ubuntu-version-should-i-use-for-lemp
-https://massivegrid.com/blog/ubuntu-22-04-vs-24-04-vps/
-https://computingforgeeks.com/ubuntu-2404-vs-2204-comparison/?utm_source=chatgpt.com
+[DigitalOcean](https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stack-on-ubuntu#which-ubuntu-version-should-i-use-for-lemp)
+[massiveGrid](https://massivegrid.com/blog/ubuntu-22-04-vs-24-04-vps/)
+[computingforgeeks](https://computingforgeeks.com/ubuntu-2404-vs-2204-comparison)
 
 Version moderne des composants
 Ubuntu 24.04 inclut des versions récentes importantes :
