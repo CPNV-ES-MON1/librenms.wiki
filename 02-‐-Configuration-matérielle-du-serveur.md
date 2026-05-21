@@ -21,6 +21,8 @@ PHP-FPM plus rapide (Pour faire le lien plus rapide entre le serveur web et le c
 Meilleure gestion mémoire
 Meilleure performance réseau (Nginx)
 
+[Storage Requirement](https://ubuntu.com/server/docs/reference/installation/system-requirements/#:~:text=Storage,of%20those%20scenarios%3A) : 5GB Minimum
+
 
 ## [Hardware Requirement ](https://deepwiki.com/librenms/librenms/1.1-system-requirements-and-installation#hardware-requirements)
 | Devices | CPU       | Memory | Storage |
