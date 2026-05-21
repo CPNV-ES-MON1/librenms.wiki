@@ -3,7 +3,7 @@
 
 | Name | OS       | Services | Open Ports |
 | ------- | --------- | ------ | ------- |
-| MON-SRV-LIN    | Ubuntu 24.04  | LibreNMS 26.1.1, Glpi 11.0, PHP 8.2, Mariadb 10.11, Nginx| 6556, 80   |
+| MON-SRV-LIN    | Ubuntu 24.04  | LibreNMS 26.1.1, Glpi 11.0, PHP 8.3, Mariadb 10.11, Nginx| 6556, 80   |
 | MON-CLI-LIN  | Debian 13  | Check-MK Agent  | 6556 |
 | MON-CLI-WIN  | Windows Server 2025  | Check-MK Agent  | 6556 |
 | API-GATEWAY  | Debian 13  | Check-MK Agent  | 6556 |
@@ -15,5 +15,7 @@ Ouvrir le port 80 pour l'interface web "Configure Web server" : https://docs.lib
 Choisir la release de libreNMS : https://docs.librenms.org/General/Releases/
 
 Stable version pour Mariadb : https://linuxsecurity.com/howtos/secure-my-webserver/installing-securing-mariadb
+
+Version PHP pour Ubuntu 24.04 : https://doc.ubuntu-fr.org/php
 
 Prérequis GLPI : https://www.it-connect.fr/installation-pas-a-pas-de-glpi-10-sur-debian-12/
