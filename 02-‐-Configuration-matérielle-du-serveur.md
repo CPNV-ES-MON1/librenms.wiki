@@ -77,10 +77,15 @@ RAM : A minimum of 2 vCPU and 2 GB of RAM runs fine for a few hundred assets. Pl
 | SNMP          | Net-SNMP 5.7                 |
 | [GLPI](https://github.com/glpi-project/glpi/releases/)| 11.0.7                |
 
-
+### LibreNMS Server
 | Devices | CPU       | Memory | Storage |
 | ------- | --------- | ------ | ------- |
-| 1-20    | 4 Cores  | 10GB   | 40GB   |
+| 1-20    | 2 Cores  | 6GB   | 30GB   |
+
+### GLPI Server
+| CPU       | Memory | Storage |
+| --------- | ------ | ------- |
+| 2 Cores  | 2GB   | 15GB   |
 
 
 
