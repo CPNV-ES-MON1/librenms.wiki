@@ -3,7 +3,7 @@
 
 | Name | IP Address | OS | Services | Open Ports |
 | ---- | ---------- | -- | -------- | ---------- |
-| MON-SRV-LIN    | 10.0.2.10 | Ubuntu 24.04  | LibreNMS 26.1.1<br>Glpi 11.0.7<br>PHP 8.3<br>Mariadb 10.11<br>Nginx 1.24<br>Python 3.12<br>RrdTool 1.7.2| 80<br>6556   |
+| MON-SRV-LIN    | 10.0.2.10 | Ubuntu 24.04  | Nginx 1.24| 80<br>6556   |
 | MON-CLI-LIN  | 10.0.2.11 | Debian 13  | Check-MK Agent  | 6556 |
 | MON-CLI-WIN  | 10.0.2.12 | Windows Server 2025  | Check-MK Agent  | 6556 |
 | API-GATEWAY  | 10.0.2.13 | Debian 13  | Check-MK Agent  | 6556 |
