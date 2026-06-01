@@ -6,8 +6,9 @@ Logs d'accès et d'erreurs
 - error.log   → erreurs Nginx (404, 502, config...)
 
 ## MySQL / MariaDB
-- ls -lh /var/log/mysql/
-- error.log   → démarrages, erreurs, requêtes lentes
+- ls -lh /var/log/mysql/mariadb.log
+- mariadb.log      → démarrages, arrêts, erreurs serveur
+- mariadb-slow.log → requêtes lentes (> 2 secondes)
 
 ## LibreNMS (applicatif)
 - ls -lh /opt/librenms/logs/
