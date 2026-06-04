@@ -9,4 +9,16 @@ Commande faites sur le serveur LinreNMS :
 - `sudo sed -i 's|^[^#]*poller-wrapper\.py 16|* * * * *   librenms    /opt/librenms/cronic /opt/librenms/poller-wrapper.py 16|' /etc/cron.d/librenms`
 - `sudo systemctl restart cron`
 
-## Scénario (mise en charge de la ram)
+## Scénario
+Vérification de la charge avant la réel mise en charge : 
+- `Get-Counter '\Processor(_Total)\% Processor Time' -Continuous -SampleInterval 2` 
+
+<br>Commande PowerShell faite sur le client pour la mise en charge du CPU :</br> 
+- `Start-Job {
+    $end = (Get-Date).AddMinutes(1)
+    while((Get-Date) -lt $end) { $null = 1..500 | ForEach-Object { [math]::Sqrt($_) } }
+}`
+
+<br>Vérification via le client en commande de la charge du CPU :</br>
+- `Get-Counter '\Processor(_Total)\% Processor Time' -Continuous -SampleInterval 2`
+- Vérification via le Dashboard ensuite
