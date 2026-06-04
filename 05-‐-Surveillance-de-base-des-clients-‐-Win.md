@@ -22,3 +22,8 @@ Vérification de la charge avant la réel mise en charge :
 <br>Vérification via le client en commande de la charge du CPU :</br>
 - `Get-Counter '\Processor(_Total)\% Processor Time' -Continuous -SampleInterval 2`
 - Vérification via le Dashboard ensuite
+
+## Critères techniques :
+
+
+
