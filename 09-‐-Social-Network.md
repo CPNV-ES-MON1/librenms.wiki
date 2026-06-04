@@ -1,1 +1,151 @@
-ttt
+# Configuration des alertes Telegram dans LibreNMS
+
+## 1. Créer le transport Telegram
+
+Aller dans **Alerts → Alert Transports** puis cliquer sur **Create alert transport**.
+
+Remplir les champs suivants :
+
+| Champ | Valeur |
+|---------|---------|
+| Transport name | `telegram` |
+| Transport type | `Telegram` |
+| Chat ID | ID du groupe Telegram |
+| Token | Token du bot Telegram |
+| Format | `HTML` |
+
+Cliquer sur **Save**.
+
+---
+
+## 2. Créer un Transport Group
+
+Sur la même page, cliquer sur **Create transport group**.
+
+| Champ | Valeur |
+|---------|---------|
+| Group name | `Telegram` |
+| Members | Sélectionner le transport `telegram` créé précédemment |
+
+Cliquer sur **Save**.
+
+---
+
+## 3. Créer un Alert Template
+
+Aller dans **Alerts → Alert Templates** puis cliquer sur **Create alert template**.
+
+| Champ | Valeur |
+|---------|---------|
+| Template name | `Default Alert Template` |
+| Attach template to rules | Sélectionner toutes les règles |
+| Alert title | ⚠️ Interruption de service |
+
+Dans le corps du template :
+
+```blade
+@if ($alert->state == 1)
+⚠️ Interruption de service détectée.
+Un service est actuellement indisponible.
+Nos équipes sont informées et travaillent à la résolution.
+@else
+✅ Service rétabli.
+Le service est de nouveau disponible.
+Merci de votre patience.
+@endif
+```
+
+Cliquer sur **Update template**.
+
+---
+
+## 4. Lier les transports aux règles d'alerte via SQL
+
+### Pourquoi via SQL ?
+
+Dans cette version de LibreNMS, le menu **Operation** dans les règles d'alerte ne charge pas les **Transport Groups** via l'interface graphique. La liaison doit donc être faite directement en base de données.
+
+### Architecture utilisée
+
+```text
+alert_rules
+    └── alert_operation_id
+            └── alert_operations
+                    └── alert_operation_segments
+                            └── alert_operation_transport_map
+                                    └── transport_group (Telegram)
+```
+
+### Script SQL
+
+Exécuter le script suivant :
+
+```sql
+sudo mysql -u root librenms <<EOF
+
+-- 1. Créer l'opération
+INSERT INTO alert_operations (name, notifications_suppressed)
+VALUES ('Telegram', 0);
+SET @op_id = LAST_INSERT_ID();
+
+-- 2. Créer un segment pour la phase "problem"
+INSERT INTO alert_operation_segments
+  (alert_operation_id, position, operation_phase, escalation_step_from,
+   escalation_step_to, start_in_seconds, step_duration_seconds)
+VALUES
+  (@op_id, 0, 'problem', 1, NULL, 0, 0);
+SET @seg_id = LAST_INSERT_ID();
+
+-- 3. Lier le transport group Telegram au segment
+INSERT INTO alert_operation_transport_map (
+    segment_id,
+    transport_or_group_id,
+    target_type
+)
+VALUES (
+    @seg_id,
+    1,
+    'group'
+);
+
+-- 4. Lier toutes les règles d'alerte à cette opération
+UPDATE alert_rules
+SET alert_operation_id = @op_id;
+
+EOF
+```
+
+---
+
+## 5. Vérification
+
+Tester en redémarrant un équipement monitoré :
+
+```bash
+sudo reboot
+```
+
+Vérifier ensuite :
+
+1. Dans **Alerts → Alert Logs**, que l'alerte apparaît.
+2. Sur Telegram, que le message est bien reçu.
+
+---
+
+## Résultat attendu
+
+### En cas d'incident
+
+```text
+⚠️ Interruption de service détectée.
+Un service est actuellement indisponible.
+Nos équipes sont informées et travaillent à la résolution.
+```
+
+### Après rétablissement
+
+```text
+✅ Service rétabli.
+Le service est de nouveau disponible.
+Merci de votre patience.
+```
