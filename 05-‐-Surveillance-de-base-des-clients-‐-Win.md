@@ -24,6 +24,11 @@ Vérification de la charge avant la réel mise en charge :
 - Vérification via le Dashboard ensuite
 
 ## Critères techniques :
+Protocole : 
+- Utilisation de SNMP et autorisation du port 161 sur le client
+- Test du protocole :
+  - Blocage du port 161 et vérification :
+     - test
 
 
 
