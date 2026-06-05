@@ -47,3 +47,8 @@ Logs :
    - Comparaison entre le client Windows et Linux :
       - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
       - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
+
+Persistance des données :
+  - Vérification de la persistance des données via la base de données :
+     - `mysql -u librenms -p librenms -e "SELECT d.hostname, p.processor_usage, m.mempool_descr, m.mempool_used, m.mempool_free FROM devices d LEFT JOIN processors p ON d.device_id=p.device_id LEFT JOIN mempools m ON d.device_id=m.device_id WHERE d.device_id IN (2,4);"`
+
