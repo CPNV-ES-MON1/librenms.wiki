@@ -36,6 +36,13 @@ Protocole :
    
 Logs :
 - Les logs mentionnant les transactions entre client et serveur données sont identifiés.
-- Vérification des logs : 
-
-
+- Vérification des logs :
+   - Pour vérifier on va bloquer le port a nouveau pour prouver les logs : `netsh advfirewall firewall add rule name="SNMP-BLOCK" protocol=UDP dir=in localport=161 action=block`
+   - Vérification des logs `tail -f /opt/librenms/logs/librenms.log` (7 secondes)
+   - Vérification du timeout :
+      -  sudo su - librenms
+      - /opt/librenms/lnms config:get snmp.timeout
+      - /opt/librenms/lnms config:get snmp.retries
+   - Comparaison entre le client Windows et Linux :
+      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
+      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
