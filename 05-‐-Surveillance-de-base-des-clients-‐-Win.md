@@ -28,7 +28,8 @@ Protocole :
 - Utilisation de SNMP et autorisation du port 161 sur le client
 - Test du protocole :
   - Blocage du port 161 et vérification :
-     - test
+     - netsh advfirewall firewall add rule name="SNMP-BLOCK" protocol=UDP dir=in localport=161 action=block
+     - Vérification sur le dashboard si il est visible
 
 
 
