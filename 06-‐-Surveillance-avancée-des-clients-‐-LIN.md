@@ -25,7 +25,16 @@ Protocole :
 Logs :
 - Les logs mentionnant les transactions entre client et serveur données sont identifiés.
 - Vérification des logs :
-   - Pour vérifier on va bloquer le port a nouveau pour prouver les logs :
+   - Pour vérifier on va bloquer le port a nouveau pour prouver les logs : `sudo iptables -A INPUT -p udp --dport 161 -j DROP`
+   - Vérification des logs `tail -f /opt/librenms/logs/librenms.log` (7 secondes)
+   - Vérification sur le client : `sudo journalctl -u snmpd -n 20`
+   - Vérification du timeout :
+      -  sudo su - librenms
+      - /opt/librenms/lnms config:get snmp.timeout
+      - /opt/librenms/lnms config:get snmp.retries
+   - Comparaison entre le client Linux et Windows :
+      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
+      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
 
 Persistance des données :
   - Vérification de la persistance des données via la base de données :
