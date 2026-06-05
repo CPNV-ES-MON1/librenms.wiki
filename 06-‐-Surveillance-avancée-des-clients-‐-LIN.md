@@ -15,3 +15,18 @@ Ajout du client sur le serveur LibreNMS :
 - Affichage de la charge pendant le stress :
   - `stress --cpu 1 --timeout 60`
 - Vérification sur le dashboard
+
+## Critères techniques :
+Protocole :
+- Utilisation de SNMP et autorisation du port 161 sur le client
+- Test du protocole :
+  - Blocage du port 161 et vérification :
+
+Logs :
+- Les logs mentionnant les transactions entre client et serveur données sont identifiés.
+- Vérification des logs :
+   - Pour vérifier on va bloquer le port a nouveau pour prouver les logs :
+
+Persistance des données :
+  - Vérification de la persistance des données via la base de données :
+     - `mysql -u librenms -p librenms -e "SELECT d.hostname, p.processor_usage, m.mempool_descr, m.mempool_used, m.mempool_free FROM devices d LEFT JOIN processors p ON d.device_id=p.device_id LEFT JOIN mempools m ON d.device_id=m.device_id WHERE d.device_id IN (2,4);"`
