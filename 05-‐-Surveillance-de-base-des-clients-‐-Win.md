@@ -30,6 +30,12 @@ Protocole :
   - Blocage du port 161 et vérification :
      - netsh advfirewall firewall add rule name="SNMP-BLOCK" protocol=UDP dir=in localport=161 action=block
      - Vérification sur le dashboard si il est visible
-
+     - Remettre ensuite la règle
+     - netsh advfirewall firewall delete rule name="SNMP-BLOCK"
+     - Nouvelle vérification du Dashboard
+   
+Logs :
+- Les logs mentionnant les transactions entre client et serveur données sont identifiés.
+- Vérification des logs : 
 
 
