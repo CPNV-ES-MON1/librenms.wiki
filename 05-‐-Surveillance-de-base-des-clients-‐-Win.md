@@ -39,6 +39,7 @@ Logs :
 - Vérification des logs :
    - Pour vérifier on va bloquer le port a nouveau pour prouver les logs : `netsh advfirewall firewall add rule name="SNMP-BLOCK" protocol=UDP dir=in localport=161 action=block`
    - Vérification des logs `tail -f /opt/librenms/logs/librenms.log` (7 secondes)
+   - Vérification sur le client : `Get-EventLog -LogName System -Source "*SNMP*" -Newest 20`
    - Vérification du timeout :
       -  sudo su - librenms
       - /opt/librenms/lnms config:get snmp.timeout
