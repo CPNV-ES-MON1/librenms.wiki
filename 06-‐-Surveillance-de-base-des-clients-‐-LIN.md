@@ -39,3 +39,4 @@ Logs :
 Persistance des données :
   - Vérification de la persistance des données via la base de données :
      - `mysql -u librenms -p librenms -e "SELECT d.hostname, p.processor_usage, m.mempool_descr, m.mempool_used, m.mempool_free FROM devices d LEFT JOIN processors p ON d.device_id=p.device_id LEFT JOIN mempools m ON d.device_id=m.device_id WHERE d.device_id IN (2,4);"`
+ - Supprimer le blocage pare-feu : `sudo iptables -D INPUT 1`
