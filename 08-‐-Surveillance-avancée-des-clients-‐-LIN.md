@@ -35,3 +35,5 @@ Sur la page LibreNMS sous l'onglet services ajout d'un service :
 - NTP Service check 
 - Remote Host : 10.229.37.251
 - Parameters : -w 0.5 -c 1
+
+### Test d'arrêt de service 
