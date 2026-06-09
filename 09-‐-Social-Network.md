@@ -156,3 +156,4 @@ En base de données :
 ```
 bash sudo mysql -u root librenms -e "SELECT al.time_logged, ar.name, al.state, al.device_id FROM alert_log al JOIN alert_rules ar ON al.rule_id = ar.id ORDER BY al.time_logged DESC LIMIT 20;"
 ```
+
