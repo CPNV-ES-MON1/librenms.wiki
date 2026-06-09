@@ -93,7 +93,7 @@ Protocole :
 - Utilisation de SSH sur le port 22 entre serveur LibreNMS et client Linux
 - Test du protocole :
   - Blocage du port 22 entrant sur le client :
-     - sudo iptables -A INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP
+     - `sudo iptables -A INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
      - Arrêter ntpsec pour déclencher l'alerte :
        - `sudo systemctl stop ntpsec`
      - Attendre ~2 minutes et vérifier que le service reste DOWN (le restart échoue)
