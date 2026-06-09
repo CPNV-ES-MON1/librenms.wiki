@@ -76,6 +76,9 @@ Sur la page LibreNMS sous l'onglet services ajout d'un service :
 - Vérification en commande sur le client :
   - `Get-Service W32Time`
 
+
+A FINIR ->
+
 ## Critères techniques :
 Protocole : 
 - Utilisation de SSH sur le port 22 entre serveur LibreNMS et client Linux
