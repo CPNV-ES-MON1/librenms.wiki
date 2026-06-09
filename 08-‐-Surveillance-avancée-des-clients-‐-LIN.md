@@ -98,7 +98,7 @@ Protocole :
        - `sudo systemctl stop ntpsec`
      - Attendre ~2 minutes et vérifier que le service reste DOWN (le restart échoue)
      - Remettre la règle :
-       - sudo iptables -D INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP
+       - `sudo iptables -D INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
      - Nouvelle vérification du Dashboard
   
 Logs :
