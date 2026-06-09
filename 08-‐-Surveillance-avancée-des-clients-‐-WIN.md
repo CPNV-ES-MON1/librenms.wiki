@@ -1,93 +1,80 @@
-(Partie Linux a refaire pour Windows)
 ## Scénario (Redémarrage d'un service à distance)
 
 ### A faire sur le serveur :
-- Sur le serveur générer un clé SSH :
-  - `ssh-keygen -t ed25519 -f ~/.ssh/librenms_restart -N ""`
 
 - Copier la clé SSH vers le client :
-  - `ssh-copy-id -i ~/.ssh/librenms_restart.pub cpnv@10.229.37.251`
-
-- Installation du plugin Nagios
-  - `sudo apt install nagios-plugins -y`
+  - `sudo ssh-copy-id -i /var/lib/librenms/.ssh/librenms_restart.pub Administrator@10.229.37.250`
 
 - Création d'un script pour redémarrer le service :
-  - `sudo nano /opt/librenms/scripts/restart_ntp_client.sh` avec comme contenu :
+  - `sudo nano /opt/librenms/scripts/restart_w32time_client.sh` avec comme contenu :
     - `#!/bin/bash
 ssh -i /var/lib/librenms/.ssh/librenms_restart \
     -o StrictHostKeyChecking=no \
-    cpnv@10.229.37.251 "sudo systemctl restart ntpsec && echo 'Service restarted OK'"`
+    Administrator@10.229.37.250 "Restart-Service W32Time; Write-Host 'Service restarted OK'"`
 
 - Permissions du script + rendre le script exécutable :
-  -  sudo chmod +x /opt/librenms/scripts/restart_ntp_client.sh
-  -  sudo chown librenms:librenms /opt/librenms/scripts/restart_ntp_client.sh
-
-- Copier la clé SSH pour le user libreNMS + permissions
-  - sudo mkdir -p /var/lib/librenms/.ssh
-  - sudo cp /home/cpnv/.ssh/librenms_restart /var/lib/librenms/.ssh/
-  - sudo cp /home/cpnv/.ssh/librenms_restart.pub /var/lib/librenms/.ssh/
-  - sudo chown -R librenms:librenms /var/lib/librenms/.ssh
-  - sudo chmod 600 /var/lib/librenms/.ssh/librenms_restart
-
-- Activer le module services
-  - `sudo nano /opt/librenms/config.php` et ajouter ce contenu :
-    - `$config['show_services'] = 1;`
+  -  sudo chmod +x /opt/librenms/scripts/restart_w32time_client.sh
+  -  sudo chown librenms:librenms /opt/librenms/scripts/restart_w32time_client.sh
 
 - Créer le alert transport
-  `- sudo mysql -u librenms -p librenms -e "INSERT INTO alert_transports (transport_name, transport_type, transport_config) VALUES ('Restart NTP', 'program', '{\"program\":\"/opt/librenms/scripts/restart_ntp_client.sh\"}');"`
-
-- Créer la règle d'alert :
-  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_rules (severity, extra, disabled, name, query, builder) VALUES ('critical', '{\"delay\":\"0\",\"interval\":\"1\",\"mute\":false}', 0, 'NTP Service Down', 'SELECT * FROM services WHERE service_status != 0', '{\"condition\":\"AND\",\"rules\":[{\"id\":\"macros.service\",\"value\":\"1\"},{\"id\":\"services.service_status\",\"operator\":\"not_equal\",\"value\":\"0\"}]}');"`
-
-- Lier le transport à la règle :
-  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_transport_map (rule_id, transport_or_group_id, target_type) VALUES (9, 3, 'transport');"`
+  `- sudo mysql -u librenms -p librenms -e "INSERT INTO alert_transports (transport_name, transport_type, transport_config) VALUES ('Restart W32Time', 'program', '{\"program\":\"/opt/librenms/scripts/restart_w32time_client.sh\"}');"`
 
 - Création de l'opération : 
-  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_operations (name, default_operation_step_duration_seconds, notifications_suppressed) VALUES ('Restart NTP', NULL, 0);"`
+  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_operations (name, default_operation_step_duration_seconds, notifications_suppressed) VALUES ('Restart W32Time', NULL, 0);"`
 
 - Créer le segment de l'opération :
-  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_operation_segments (alert_operation_id, position, operation_phase, escalation_step_from, escalation_step_to, start_in_seconds, step_duration_seconds) VALUES (3, 0, 'problem', 1, NULL, 0, 0);"`
+  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_operation_segments (alert_operation_id, position, operation_phase, escalation_step_from, escalation_step_to, start_in_seconds, step_duration_seconds) VALUES (4, 0, 'problem', 1, NULL, 0, 0);"`
 
 - Lier le segment au transport :
-  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_operation_transport_map (segment_id, transport_or_group_id, target_type) VALUES (2, 3, 'single');"`
+  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_operation_transport_map (segment_id, transport_or_group_id, target_type) VALUES (3, 4, 'single');"`
 
-- Lier l'opération à la rule 9 :
-  - `sudo mysql -u librenms -p librenms -e "UPDATE alert_rules SET alert_operation_id=3 WHERE id=9;"`
-
-- Mettre le delay et l'interval à 0 sur la règle 9 :
-  - `sudo mysql -u librenms -p librenms -e "UPDATE alert_rules SET extra='{\"mute\":false,\"count\":-1,\"delay\":0,\"invert\":false,\"interval\":0}' WHERE id=9;"`
+- Créer la règle d'alerte :
+  - `sudo mysql -u librenms -p librenms -e "INSERT INTO alert_rules (severity, extra, disabled, name, query, builder, alert_operation_id) VALUES ('critical', '{\"mute\":false,\"count\":-1,\"delay\":0,\"invert\":false,\"interval\":0}', 0, 'W32Time Service Down', 'SELECT * FROM devices,services WHERE (devices.device_id = ? AND devices.device_id = services.device_id) AND services.service_status != 0 AND (devices.status = 1 && (devices.disabled = 0 && devices.ignore = 0)) = 1', '{\"condition\":\"AND\",\"rules\":[{\"id\":\"services.service_status\",\"field\":\"services.service_status\",\"type\":\"string\",\"input\":\"text\",\"operator\":\"not_equal\",\"value\":\"0\"},{\"id\":\"macros.device_up\",\"field\":\"macros.device_up\",\"type\":\"integer\",\"input\":\"radio\",\"operator\":\"equal\",\"value\":\"1\"}],\"valid\":true}', 4);"`
 
 ### A faire sur le client :
 
-- Autoriser cpnv à restart ntpsec sans mot de passe :
-  - `echo "cpnv ALL=(ALL) NOPASSWD: /bin/systemctl restart ntpsec" \
-  | sudo tee /etc/sudoers.d/librenms-ntp
-`
-- installer le service pour le test ntpsec :
-  - sudo apt install ntpsec -y
-  - sudo systemctl enable ntpsec
-  - sudo systemctl start ntpsec
+- Démarrer et activer OpenSSH :
+  - `Start-Service sshd`
+  - `Set-Service -Name sshd -StartupType Automatic`
+
+- Configurer PowerShell comme shell par défaut :
+  -  `New-ItemProperty -Path "HKLM:\SOFTWARE\OpenSSH" -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force`
+
+- Créer le fichier authorized_keys pour Administrator :
+  - `New-Item -ItemType Directory -Force -Path "C:\ProgramData\ssh"`
+  - `$key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJMi4K05MjDYXlo1956qavzvkvYAyqyGqwPOvMclZi7g cpnv@mon-srv-lin"`
+  - `Set-Content -Path "C:\ProgramData\ssh\administrators_authorized_keys" -Value $key`
+  - `icacls "C:\ProgramData\ssh\administrators_authorized_keys" /inheritance:r /grant "SYSTEM:(F)" /grant "Administrators:(F)"`
+
+- Activer NTP server :
+  - w32tm /config /reliable:YES
+  - Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\W32Time\TimeProviders\NtpServer" -Name "Enabled" -Value 1
+  - Restart-Service W32Time
+
+- Autoriser NTP dans le firewall :
+  - New-NetFirewallRule -DisplayName "NTP-IN" -Direction Inbound -Protocol UDP -LocalPort 123 -Action Allow
+
 
 ### Affichage du service sur le dashboard
 
 Sur la page LibreNMS sous l'onglet services ajout d'un service :
 
-- Name : NTP_Service
+- Name : W32Time_Service
 - Check Type : ntp_time
-- NTP Service check 
-- Remote Host : 10.229.37.251
+- Description : Restart W32Time on the windows clients
+- Remote Host : 10.229.37.250
 - Parameters : -w 0.5 -c 1
 
 ### Test d'arrêt de service 
 
 - Arrêt du service sur le client :
-  - `sudo systemctl stop ntpsec`
+  - `Stop-Service W32Time`
 - Accès au dashboard pour voir l'état se changer en "down"
 - Commande pour prouver que l'alert s'exécute sur le client :
-  - `sudo mysql -u librenms -p librenms -e "SELECT datetime, message FROM eventlog WHERE type='alert' AND message LIKE '%Issued%' ORDER BY datetime DESC LIMIT 10;"`
+  - `sudo mysql -u librenms -p librenms -e "SELECT datetime, message FROM eventlog WHERE type='alert' AND message LIKE '%Issued%' ORDER BY datetime DESC LIMIT 5;"`
 - Vérification sur le dashboard de l'état du service 
 - Vérification en commande sur le client :
-  - `sudo systemctl status ntpsec`
+  - `Get-Service W32Time`
 
 ## Critères techniques :
 Protocole : 
