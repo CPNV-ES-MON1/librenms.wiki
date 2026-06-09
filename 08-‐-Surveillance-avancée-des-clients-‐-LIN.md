@@ -109,12 +109,14 @@ Logs :
      - Avant blocage du port : `sudo -u librenms bash /opt/librenms/scripts/restart_ntp_client.sh`
      - Blocage du port sur le client : `sudo iptables -A INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
        - Vérification : `sudo -u librenms bash /opt/librenms/scripts/restart_ntp_client.sh`
-    - Remettre la règle : `sudo -u librenms bash /opt/librenms/scripts/restart_ntp_client.sh`
+
 
 
 Persistance des données :
-  - Vérification de la persistance des données via la base de données :
-     - `mysql -u librenms -p librenms -e "SELECT d.hostname, p.processor_usage, m.mempool_descr, m.mempool_used, m.mempool_free FROM devices d LEFT JOIN processors p ON d.device_id=p.device_id LEFT JOIN mempools m ON d.device_id=m.device_id WHERE d.device_id IN (2,4);"`
-  - Réactivation du SNMP :
-     - `netsh advfirewall firewall delete rule name="SNMP-BLOCK"`
+- Vérification que l'état du service est bien enregistré en base :
+  - `sudo mysql -u librenms -p librenms -e "SELECT s.service_name, s.service_status, s.service_message, s.service_changed, d.hostname FROM services s JOIN devices d ON s.device_id=d.device_id;"`
+- Vérification des alertes enregistrées :
+  - `sudo mysql -u librenms -p librenms -e "SELECT datetime, message FROM eventlog WHERE type='alert' AND message LIKE '%Issued%' ORDER BY datetime DESC LIMIT 5;"`
+- Réactivation du SSH règle : `sudo iptables -D INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
+
 
