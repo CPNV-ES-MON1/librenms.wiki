@@ -73,7 +73,7 @@ Sur la page LibreNMS sous l'onglet services ajout d'un service :
 
 - Name : NTP_Service
 - Check Type : ntp_time
-- NTP Service check 
+- Description : NTP Service check 
 - Remote Host : 10.229.37.251
 - Parameters : -w 0.5 -c 1
 
