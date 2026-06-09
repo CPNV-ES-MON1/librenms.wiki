@@ -149,3 +149,10 @@ Nos équipes sont informées et travaillent à la résolution.
 Le service est de nouveau disponible.
 Merci de votre patience.
 ```
+
+### Voir en logs les alertes 
+
+En base de données :
+```
+bash sudo mysql -u root librenms -e "SELECT al.time_logged, ar.name, al.state, al.device_id FROM alert_log al JOIN alert_rules ar ON al.rule_id = ar.id ORDER BY al.time_logged DESC LIMIT 20;"
+```
