@@ -87,3 +87,36 @@ Sur la page LibreNMS sous l'onglet services ajout d'un service :
 - Vérification sur le dashboard de l'état du service 
 - Vérification en commande sur le client :
   - `sudo systemctl status ntpsec`
+
+## Critères techniques :
+Protocole : 
+- Utilisation de SSH sur le port 22 entre serveur LibreNMS et client Linux
+- Test du protocole :
+  - Blocage du port 22 entrant sur le client :
+     - sudo iptables -A INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP
+     - Arrêter ntpsec pour déclencher l'alerte :
+       - `sudo systemctl stop ntpsec`
+     - Attendre ~2 minutes et vérifier que le service reste DOWN (le restart échoue)
+     - Remettre la règle :
+       - sudo iptables -D INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP
+     - Nouvelle vérification du Dashboard
+  
+Logs :
+- Les logs mentionnant les transactions entre client et serveur données sont identifiés.
+- Vérification des logs :
+   - Pour vérifier on va bloquer le port a nouveau pour prouver les logs : `netsh advfirewall firewall add rule name="SNMP-BLOCK" protocol=UDP dir=in localport=161 action=block`
+   - Vérification des logs `tail -f /opt/librenms/logs/librenms.log` (7 secondes)
+   - Vérification sur le client : `Get-EventLog -LogName System -Source "*SNMP*" -Newest 20`
+   - Vérification du timeout :
+      -  sudo su - librenms
+      - /opt/librenms/lnms config:get snmp.timeout
+      - /opt/librenms/lnms config:get snmp.retries
+   - Comparaison entre le client Windows et Linux :
+      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
+      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
+
+Persistance des données :
+  - Vérification de la persistance des données via la base de données :
+     - `mysql -u librenms -p librenms -e "SELECT d.hostname, p.processor_usage, m.mempool_descr, m.mempool_used, m.mempool_free FROM devices d LEFT JOIN processors p ON d.device_id=p.device_id LEFT JOIN mempools m ON d.device_id=m.device_id WHERE d.device_id IN (2,4);"`
+  - Réactivation du SNMP :
+     - `netsh advfirewall firewall delete rule name="SNMP-BLOCK"`
