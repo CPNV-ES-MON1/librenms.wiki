@@ -160,25 +160,34 @@ bash sudo mysql -u root librenms -e "SELECT al.time_logged, ar.name, al.state, a
 
 GIVEN — État initial à vérifier
 Sur le serveur, vérifie qu'aucune alerte n'est active :
-bashsudo mysql -u root librenms -e "SELECT rule_id, device_id, state FROM alerts WHERE state=1;"
+```
+sudo mysql -u root librenms -e "SELECT rule_id, device_id, state FROM alerts WHERE state=1;"
+```
 Doit retourner vide.
 Sur Telegram — vérifie visuellement qu'aucun message récent n'est présent dans le groupe.
 
 WHEN — Déclencher l'alerte sur le client
 Connecte-toi sur le client Linux en admin et bloque ICMP pour simuler un device down :
-bashsudo iptables -A INPUT -p icmp -j DROP
+```
+sudo iptables -A INPUT -p icmp -j DROP
 sudo iptables -A OUTPUT -p icmp -j DROP
+```
 
 THEN — Vérifier que le serveur détecte et notifie
 Attends 5-10 minutes que le poller détecte, ou force un poll immédiat :
-bashsudo su - librenms -s /bin/bash -c "lnms device:poll <device_id>"
+```
+sudo su - librenms -s /bin/bash -c "lnms device:poll <device_id>"
+```
+
 Vérifie que l'alerte est levée sur le serveur :
-bashsudo mysql -u root librenms -e "
+```
+sudo mysql -u root librenms -e "
 SELECT al.time_logged, ar.name, al.state, d.hostname 
 FROM alert_log al 
 JOIN alert_rules ar ON al.rule_id = ar.id 
 JOIN devices d ON al.device_id = d.device_id
 ORDER BY al.time_logged DESC LIMIT 5;"
+```
 Vérifie dans Alerts → Alert Logs dans l'interface.
 Vérifie que le message est arrivé sur Telegram.
 
