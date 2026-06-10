@@ -201,7 +201,7 @@ EOF
 # ==============================================================================
 # 7. PERMISSIONS & INSTALL
 # ==============================================================================
-echo -e "${GREEN}[7/10] Setting Permissions & Installing DB...${NC}"
+echo -e "${GREEN}[7/9] Setting Permissions & Installing DB...${NC}"
 
 chown -R www-data:www-data ${INSTALL_DIR}
 find ${INSTALL_DIR} -type d -exec chmod 755 {} \;
