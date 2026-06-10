@@ -1,4 +1,4 @@
-# 1. Script installation GLPI
+# Script installation GLPI
 ```bash
 #!/bin/bash
 
