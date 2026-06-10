@@ -248,3 +248,5 @@ echo -e "1. Access GLPI: ${CYAN}http://${IP_ADDR}/${NC}"
 echo -e "2. Default User: ${CYAN}glpi${NC} / Password: ${CYAN}glpi${NC}"
 echo -e "============================================================" <<EOF
 ```
+# Gestion Alertes
+LibreNMS GLPI : https://docs.librenms.org/Alerting/Transports/GLPI/
