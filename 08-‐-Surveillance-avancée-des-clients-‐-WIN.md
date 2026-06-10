@@ -77,19 +77,17 @@ Sur la page LibreNMS sous l'onglet services ajout d'un service :
   - `Get-Service W32Time`
 
 
-A FINIR ->
-
 ## Critères techniques :
 Protocole : 
 - Utilisation de SSH sur le port 22 entre serveur LibreNMS et client Linux
 - Test du protocole :
   - Blocage du port 22 entrant sur le client :
-     - `sudo iptables -A INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
-     - Arrêter ntpsec pour déclencher l'alerte :
-       - `sudo systemctl stop ntpsec`
+     - `New-NetFirewallRule -DisplayName "SSH-BLOCK" -Direction Inbound -Protocol TCP -LocalPort 22 -RemoteAddress 10.229.37.249 -Action Block`
+     - Arrêter W32Time pour déclencher l'alerte :
+       - `Stop-Service W32Time`
      - Attendre ~2 minutes et vérifier que le service reste DOWN (le restart échoue)
      - Remettre la règle :
-       - `sudo iptables -D INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
+       - `Remove-NetFirewallRule -DisplayName "SSH-BLOCK"`
      - Nouvelle vérification du Dashboard
   
 Logs :
@@ -97,9 +95,9 @@ Logs :
 - Vérification des logs de transport :
    -  `sudo mysql -u librenms -p librenms -e "SELECT datetime, message FROM eventlog WHERE type='alert' ORDER BY datetime DESC LIMIT 10;"`
    - Vérification du timeout SSH :
-     - Avant blocage du port : `sudo -u librenms bash /opt/librenms/scripts/restart_ntp_client.sh`
-     - Blocage du port sur le client : `sudo iptables -A INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
-       - Vérification : `sudo -u librenms bash /opt/librenms/scripts/restart_ntp_client.sh`
+     - Avant blocage du port : `sudo -u librenms bash /opt/librenms/scripts/restart_w32time_client.sh`
+     - Blocage du port sur le client : `New-NetFirewallRule -DisplayName "SSH-BLOCK" -Direction Inbound -Protocol TCP -LocalPort 22 -RemoteAddress 10.229.37.249 -Action Block`
+       - Vérification : `sudo -u librenms bash /opt/librenms/scripts/restart_w32time_client.sh`
 
 
 
@@ -108,4 +106,4 @@ Persistance des données :
   - `sudo mysql -u librenms -p librenms -e "SELECT s.service_name, s.service_status, s.service_message, s.service_changed, d.hostname FROM services s JOIN devices d ON s.device_id=d.device_id;"`
 - Vérification des alertes enregistrées :
   - `sudo mysql -u librenms -p librenms -e "SELECT datetime, message FROM eventlog WHERE type='alert' AND message LIKE '%Issued%' ORDER BY datetime DESC LIMIT 5;"`
-- Réactivation du SSH règle : `sudo iptables -D INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
+- Réactivation du SSH règle : `Remove-NetFirewallRule -DisplayName "SSH-BLOCK"`
