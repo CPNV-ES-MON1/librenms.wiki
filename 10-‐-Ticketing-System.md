@@ -256,3 +256,8 @@ Refuser un port
 ```bash
 sudo ufw deny 80
 ```
+
+Voir règles firewall
+```bash
+sudo ufw status verbose
+```
