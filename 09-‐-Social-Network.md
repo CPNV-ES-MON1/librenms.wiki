@@ -191,3 +191,8 @@ ORDER BY al.time_logged DESC LIMIT 5;"
 Vérifie dans Alerts → Alert Logs dans l'interface.
 Vérifie que le message est arrivé sur Telegram.
 
+
+CLEANUP — Remettre en état normal
+bash# Supprimer les règles iptables
+sudo iptables -D INPUT -p icmp -j DROP
+sudo iptables -D OUTPUT -p icmp -j DROP
