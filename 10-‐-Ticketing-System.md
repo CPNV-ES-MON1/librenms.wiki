@@ -250,3 +250,9 @@ echo -e "============================================================" <<EOF
 ```
 # Gestion Alertes
 LibreNMS GLPI : https://docs.librenms.org/Alerting/Transports/GLPI/
+
+# Gestion Firewall
+Refuser un port
+```bash
+sudo ufw deny 80
+```
