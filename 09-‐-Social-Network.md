@@ -162,6 +162,7 @@ GIVEN — État initial à vérifier
 Sur le serveur, vérifie qu'aucune alerte n'est active :
 ```
 sudo mysql -u root librenms -e "SELECT rule_id, device_id, state FROM alerts WHERE state=1;"
+sudo mysql -u root librenms -e "SELECT ar.name as rule, d.hostname, d.sysName, al.state FROM alerts al JOIN devices d ON al.device_id = d.device_id JOIN alert_rules ar ON al.rule_id = ar.id WHERE al.state=1;"
 ```
 Doit retourner vide.
 Sur Telegram — vérifie visuellement qu'aucun message récent n'est présent dans le groupe.
