@@ -179,6 +179,9 @@ Attends 5-10 minutes que le poller détecte, ou force un poll immédiat :
 ```
 sudo su - librenms -s /bin/bash -c "lnms device:poll <device_id>"
 ```
+```
+sudo mysql -u root librenms -e "SELECT device_id, hostname, sysName FROM devices;"
+```
 
 Vérifie que l'alerte est levée sur le serveur :
 ```
