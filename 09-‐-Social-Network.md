@@ -193,6 +193,8 @@ Vérifie que le message est arrivé sur Telegram.
 
 
 CLEANUP — Remettre en état normal
-bash# Supprimer les règles iptables
+# Supprimer les règles iptables
+```
 sudo iptables -D INPUT -p icmp -j DROP
 sudo iptables -D OUTPUT -p icmp -j DROP
+```
