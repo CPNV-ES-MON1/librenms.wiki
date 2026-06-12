@@ -102,8 +102,7 @@ Logs :
 
 
 Persistance des données :
-- Vérification que l'état du service est bien enregistré en base :
-  - `sudo mysql -u librenms -p librenms -e "SELECT s.service_name, s.service_status, s.service_message, s.service_changed, d.hostname FROM services s JOIN devices d ON s.device_id=d.device_id;"`
-- Vérification des alertes enregistrées :
-  - `sudo mysql -u librenms -p librenms -e "SELECT datetime, message FROM eventlog WHERE type='alert' AND message LIKE '%Issued%' ORDER BY datetime DESC LIMIT 5;"`
+- Vérification de la persistance des données via le rrdtool :
+  - Ram :  `rrdtool fetch /opt/librenms/rrd/10.229.37.250/mempool-hrstorage-system-4.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^mem" | awk '{printf "%s\t%.0f MB used\t%.0f MB free\n", strftime("%Y-%m-%d %H:%M", $1), $2/1024/1024, $3/1024/1024}'`
+  - CPU : `rrdtool fetch /opt/librenms/rrd/10.229.37.250/processor-hr-1.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^pro" | awk '{printf "%s\t%.1f%%\n", strftime("%Y-%m-%d %H:%M", $1), $2}'`
 - Réactivation du SSH règle : `Remove-NetFirewallRule -DisplayName "SSH-BLOCK"`
