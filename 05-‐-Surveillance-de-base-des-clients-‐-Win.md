@@ -49,7 +49,9 @@ Logs :
       - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
 
 Persistance des données :
-  - Vérification de la persistance des données via la base de données :
+  - Vérification de la persistance des données via le rrdtool :
+    - Ram :  `rrdtool fetch /opt/librenms/rrd/10.229.37.250/mempool-hrstorage-system-4.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^mem" | awk '{printf "%s\t%.0f MB used\t%.0f MB free\n", strftime("%Y-%m-%d %H:%M", $1), $2/1024/1024, $3/1024/1024}'`
      - `mysql -u librenms -p librenms -e "SELECT d.hostname, p.processor_usage, m.mempool_descr, m.mempool_used, m.mempool_free FROM devices d LEFT JOIN processors p ON d.device_id=p.device_id LEFT JOIN mempools m ON d.device_id=m.device_id WHERE d.device_id IN (2,4);"`
+    - CPU : `rrdtool fetch /opt/librenms/rrd/10.229.37.250/processor-hr-1.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^pro" | awk '{printf "%s\t%.1f%%\n", strftime("%Y-%m-%d %H:%M", $1), $2}'`
   - Réactivation du SNMP :
      - `netsh advfirewall firewall delete rule name="SNMP-BLOCK"`
