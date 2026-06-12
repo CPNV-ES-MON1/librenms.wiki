@@ -37,6 +37,7 @@ Logs :
       - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
 
 Persistance des données :
-  - Vérification de la persistance des données via la base de données :
-     - `mysql -u librenms -p librenms -e "SELECT d.hostname, p.processor_usage, m.mempool_descr, m.mempool_used, m.mempool_free FROM devices d LEFT JOIN processors p ON d.device_id=p.device_id LEFT JOIN mempools m ON d.device_id=m.device_id WHERE d.device_id IN (2,4);"`
+- Vérification de la persistance des données via le rrdtool :
+  - Ram : `rrdtool fetch /opt/librenms/rrd/10.229.37.251/mempool-hrstorage-system-1.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^mem" | awk '{printf "%s\t%.0f MB used\t%.0f MB free\n", strftime("%Y-%m-%d %H:%M", $1), $2/1024/1024, $3/1024/1024}'`
+  - CPU : `rrdtool fetch /opt/librenms/rrd/10.229.37.251/processor-hr-196608.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^pro" | awk '{printf "%s\t%.1f%%\n", strftime("%Y-%m-%d %H:%M", $1), $2}'`
  - Supprimer le blocage pare-feu : `sudo iptables -D INPUT 1`
