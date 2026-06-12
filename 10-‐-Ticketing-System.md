@@ -261,3 +261,9 @@ Voir règles firewall
 ```bash
 sudo ufw status verbose
 ```
+
+# Logs
+Voir logs envoyés
+```bash
+curl -H 'X-Auth-Token: 49d51904d4f48cce4337c416bb4fc203' localhost/api/v0/logs/alertlog/:hostname
+```
