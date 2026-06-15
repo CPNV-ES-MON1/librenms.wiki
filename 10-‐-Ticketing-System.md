@@ -74,25 +74,25 @@ systemctl enable mariadb
 # ==============================================================================
 # 2. DISK MOUNT SETUP
 # ==============================================================================
-echo -e "${GREEN}[2/9] Setting up secondary disk /dev/sdb...${NC}"
+echo -e "${GREEN}[2/9] Setting up secondary disk /dev/nvme1n1...${NC}"
 
 MOUNT_POINT="/mnt/glpi-disk"
 
 # Format sdb if no filesystem detected
-if ! blkid /dev/sdb | grep -q TYPE; then
-    echo -e "${CYAN}[+] No filesystem detected on /dev/sdb, formatting as ext4...${NC}"
-    mkfs.ext4 -F /dev/sdb
+if ! blkid /dev/nvme1n1 | grep -q TYPE; then
+    echo -e "${CYAN}[+] No filesystem detected on /dev/nvme1n1, formatting as ext4...${NC}"
+    mkfs.ext4 -F /dev/nvme1n1
 fi
 
 # Create mount point
 mkdir -p "$MOUNT_POINT"
 
 # Mount the disk
-mount /dev/sdb "$MOUNT_POINT"
+mount /dev/nvme1n1 "$MOUNT_POINT"
 
 # Persist mount in /etc/fstab (only if not already present)
-if ! grep -q "/dev/sdb" /etc/fstab; then
-    UUID=$(blkid -s UUID -o value /dev/sdb)
+if ! grep -q "/dev/nvme1n1" /etc/fstab; then
+    UUID=$(blkid -s UUID -o value /dev/nvme1n1)
     echo "UUID=${UUID}  ${MOUNT_POINT}  ext4  defaults,nofail  0  2" >> /etc/fstab
     echo -e "${CYAN}[+] Ajouté dans /etc/fstab (UUID=${UUID})${NC}"
 fi
