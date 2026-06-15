@@ -1,4 +1,5 @@
-<img width="1378" height="1075" alt="diagram-export-12 06 2026-14_49_08" src="https://github.com/user-attachments/assets/0da48dac-03c2-40b4-ab36-8fe6b8a57935" />
+
+<img width="1378" height="1075" alt="diagram-export-15 06 2026-16_59_01" src="https://github.com/user-attachments/assets/b747ff56-7ff4-4e42-9f78-7daaca717475" />
 
 | Name | IP Address | OS | Services |
 | ---- | ---------- | -- | -------- |
