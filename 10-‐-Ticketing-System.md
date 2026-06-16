@@ -273,3 +273,7 @@ Initier session
 curl -X GET   -H "Authorization: user_token 0cH7vM6Xmcx0d8VtNNHXfm1PcH1HlLCQYn6oK3m2"   -H "App-Token: 49d51904d4f48cce4337c416bb4fc203"   "http://10.229.37.192/api.php/v1/initSession"
 ```
 
+Voir tickets créés
+```bash
+curl -X GET   -H "Session-Token: 9on7ncnmbg31c3q0olcska9ob6"   -H "App-Token: 49d51904d4f48cce4337c416bb4fc203"   "http://10.229.37.192/api.php/v1/Ticket/" | jq
+```
