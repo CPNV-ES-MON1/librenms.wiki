@@ -267,3 +267,9 @@ Voir logs envoyés
 ```bash
 curl -H 'X-Auth-Token: 680ebd80840bacbb3485827b3b9c06b9' localhost/api/v0/logs/alertlog/:hostname
 ```
+
+Initier session
+```bash
+curl -X GET   -H "Authorization: user_token 0cH7vM6Xmcx0d8VtNNHXfm1PcH1HlLCQYn6oK3m2"   -H "App-Token: 49d51904d4f48cce4337c416bb4fc203"   "http://10.229.37.192/api.php/v1/initSession"
+```
+
