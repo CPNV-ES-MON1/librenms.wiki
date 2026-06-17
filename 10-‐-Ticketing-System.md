@@ -1,3 +1,33 @@
+# Gestion Alertes
+LibreNMS GLPI : https://docs.librenms.org/Alerting/Transports/GLPI/
+
+# Gestion Firewall
+Refuser un port
+```bash
+sudo ufw deny 80
+```
+
+Voir règles firewall
+```bash
+sudo ufw status verbose
+```
+
+# Logs
+Voir logs envoyés
+```bash
+curl -H 'X-Auth-Token: 680ebd80840bacbb3485827b3b9c06b9' localhost/api/v0/logs/alertlog/:hostname
+```
+
+Initier session
+```bash
+curl -X GET   -H "Authorization: user_token 680ebd80840bacbb3485827b3b9c06b9"   -H "App-Token: kf2M312OUX5NOj2BuQuaVeyhGvtmyl1fcXpjd9Le"   "http://10.0.2.14:8080/api.php/v1/initSession"
+```
+
+Voir tickets créés
+```bash
+curl -X GET   -H "Session-Token: xxx"   -H "App-Token: kf2M312OUX5NOj2BuQuaVeyhGvtmyl1fcXpjd9Le"   "http://10.0.2.14:8080/api.php/v1/Ticket/" | jq
+```
+
 # Script installation GLPI
 ```bash
 #!/bin/bash
@@ -247,33 +277,4 @@ echo -e "============================================================"
 echo -e "1. Access GLPI: ${CYAN}http://${IP_ADDR}/${NC}"
 echo -e "2. Default User: ${CYAN}glpi${NC} / Password: ${CYAN}glpi${NC}"
 echo -e "============================================================" <<EOF
-```
-# Gestion Alertes
-LibreNMS GLPI : https://docs.librenms.org/Alerting/Transports/GLPI/
-
-# Gestion Firewall
-Refuser un port
-```bash
-sudo ufw deny 80
-```
-
-Voir règles firewall
-```bash
-sudo ufw status verbose
-```
-
-# Logs
-Voir logs envoyés
-```bash
-curl -H 'X-Auth-Token: 680ebd80840bacbb3485827b3b9c06b9' localhost/api/v0/logs/alertlog/:hostname
-```
-
-Initier session
-```bash
-curl -X GET   -H "Authorization: user_token 0cH7vM6Xmcx0d8VtNNHXfm1PcH1HlLCQYn6oK3m2"   -H "App-Token: 49d51904d4f48cce4337c416bb4fc203"   "http://10.229.37.192/api.php/v1/initSession"
-```
-
-Voir tickets créés
-```bash
-curl -X GET   -H "Session-Token: 9on7ncnmbg31c3q0olcska9ob6"   -H "App-Token: 49d51904d4f48cce4337c416bb4fc203"   "http://10.229.37.192/api.php/v1/Ticket/" | jq
 ```
