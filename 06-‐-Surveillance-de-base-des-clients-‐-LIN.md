@@ -13,7 +13,7 @@ Ajout du client sur le serveur LibreNMS :
 - Stress de la machine :
   - `stress --cpu 1 --timeout 60`
 - Affichage de la charge pendant le stress :
-  - `stress --cpu 1 --timeout 60`
+  - `watch -n 2 "sar 1 1 | grep -E 'CPU|Average'"`
 - Vérification sur le dashboard
 
 ## Critères techniques :
