@@ -202,3 +202,28 @@ Supprimer les règles iptables
 sudo iptables -D INPUT -p icmp -j DROP
 sudo iptables -D OUTPUT -p icmp -j DROP
 ```
+
+# Vérification
+
+Logs mentionnant les transactions entre client et serveur : 
+```
+sudo mysql -u root librenms -e "
+SELECT al.id, ar.name, d.hostname, al.state, al.time_logged 
+FROM alert_log al 
+JOIN alert_rules ar ON al.rule_id = ar.id 
+JOIN devices d ON al.device_id = d.device_id 
+ORDER BY al.time_logged DESC LIMIT 20;"
+```
+
+Erreur après blocage du pare-feu — visible en base via le statut du device : 
+```
+sudo mysql -u root librenms -e "SELECT hostname, status, status_reason, last_polled FROM devices;"
+```
+
+Service de récupération arrêté — visible via last_polled
+Avant arrêt du cron : 
+```
+sudo mysql -u root librenms -e "SELECT hostname, last_polled FROM devices;"
+```
+Après avoir arrêté cron et attendu quelques minutes, relancer la même requête
+last_polled ne doit plus évoluer
