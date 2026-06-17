@@ -91,6 +91,8 @@ Protocole :
      - Remettre la règle :
        - `Remove-NetFirewallRule -DisplayName "SSH-BLOCK"`
      - Nouvelle vérification du Dashboard
+- Preuve de la communication entre le client et le serveur :
+  - sudo tcpdump -i any host 10.0.2.11
   
 Logs :
 - Les logs mentionnant les transactions entre client et serveur données sont identifiés.
