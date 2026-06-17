@@ -236,4 +236,39 @@ Après avoir arrêté cron et attendu quelques minutes, relancer la même requê
 last_polled ne doit plus évoluer
 
 
+1. Métriques de latence réseau persistées dans device_stats
+```
+sudo mysql -u root librenms -e "SELECT device_id, ping_rtt_last, ping_loss_last, ping_last_timestamp FROM device_stats WHERE device_id=1;"
+```
+Montre que chaque ping est enregistré avec son timestamp.
+
+2. Processeurs détectés et persistés dans processors
+```
+sudo mysql -u root librenms -e "SELECT processor_id, processor_descr, processor_usage FROM processors WHERE device_id=1;"
+```
+Montre que le matériel détecté via SNMP reste enregistré en base.
+
+3. Historique des alertes persisté dans alert_log
+```
+sudo mysql -u root librenms -e "SELECT id, rule_id, device_id, state, time_logged FROM alert_log WHERE device_id=1 ORDER BY time_logged DESC LIMIT 10;"
+```
+Montre que chaque déclenchement/résolution d'alerte garde une trace horodatée, même après redémarrage du serveur.
+
+4. Configuration des alertes persistée dans plusieurs tables
+```
+sudo mysql -u root librenms -e "SELECT * FROM alert_transports;"
+sudo mysql -u root librenms -e "SELECT * FROM alert_transport_groups;"
+```
+Montre que la config Telegram (token, chat ID, groupe) survit aux redémarrages car stockée en base et non en mémoire.
+
+Pour démontrer concrètement que ça persiste après un redémarrage :
+```
+sudo systemctl restart mariadb
+sudo mysql -u root librenms -e "SELECT * FROM processors WHERE device_id=1;"
+```
+Les données sont toujours là après le restart — preuve que c'est bien stocké sur disque et pas en mémoire.
+
+
+
+
 
