@@ -69,6 +69,8 @@ Sur la page LibreNMS sous l'onglet services ajout d'un service :
 
 - Arrêt du service sur le client :
   - `Stop-Service W32Time`
+- Vérification en commande sur le client :
+  - `Get-Service W32Time`
 - Accès au dashboard pour voir l'état se changer en "down"
 - Commande pour prouver que l'alert s'exécute sur le client :
   - `sudo mysql -u librenms -p librenms -e "SELECT datetime, message FROM eventlog WHERE type='alert' AND message LIKE '%Issued%' ORDER BY datetime DESC LIMIT 5;"`
