@@ -225,5 +225,14 @@ Avant arrêt du cron :
 ```
 sudo mysql -u root librenms -e "SELECT hostname, last_polled FROM devices;"
 ```
+```
+bashsudo systemctl stop cron
+Pour vérifier qu'il est bien arrêté :
+bashsudo systemctl status cron
+Pour le redémarrer après ton test :
+bashsudo systemctl start cron
+```
 Après avoir arrêté cron et attendu quelques minutes, relancer la même requête
 last_polled ne doit plus évoluer
+
+
