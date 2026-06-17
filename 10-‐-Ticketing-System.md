@@ -28,6 +28,13 @@ Voir tickets créés
 curl -X GET   -H "Session-Token: xxx"   -H "App-Token: kf2M312OUX5NOj2BuQuaVeyhGvtmyl1fcXpjd9Le"   "http://10.0.2.14:8080/api.php/v1/Ticket/" | jq
 ```
 
+# Commandes SQL
+
+Voir les alertes
+```sql
+SELECT al.time_logged, ar.name, al.state, d.hostname  FROM alert_log al  JOIN alert_rules ar ON al.rule_id = ar.id  JOIN devices d ON al.device_id = d.device_id ORDER BY al.time_logged DESC;
+```
+
 # Script installation GLPI
 ```bash
 #!/bin/bash
