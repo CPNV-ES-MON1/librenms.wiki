@@ -81,6 +81,10 @@ if [ -n "$memTotal" ]; then echo "$memTotal KB"; else echo "N/A"; fi;
 
 Persistance des données :
 - Vérification de la persistance des données via le rrdtool :
-  - Ram : `rrdtool fetch /opt/librenms/rrd/10.229.37.251/mempool-hrstorage-system-1.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^mem" | awk '{printf "%s\t%.0f MB used\t%.0f MB free\n", strftime("%Y-%m-%d %H:%M", $1), $2/1024/1024, $3/1024/1024}'`
-  - CPU : `rrdtool fetch /opt/librenms/rrd/10.229.37.251/processor-hr-196608.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^pro" | awk '{printf "%s\t%.1f%%\n", strftime("%Y-%m-%d %H:%M", $1), $2}'`
+  - Ram : `rrdtool fetch /opt/librenms/rrd/10.0.2.12/mempool-hrstorage-system-1.rrd AVERAGE --start -24h | \
+grep -v "nan" | grep -v "^$" | \
+awk '{printf "%s\t%.0f MB used\t%.0f MB free\n", strftime("%Y-%m-%d %H:%M", $1), $2/1024/1024, $3/1024/1024}'`
+  - CPU : `ubuntu@ip-10-0-2-10:/opt/librenms$ rrdtool fetch /opt/librenms/rrd/10.0.2.12/processor-hr-196608.rrd AVERAGE --start -24h | \
+grep -v "nan" | grep -v "^$" | \
+awk '{printf "%s\tCPU: %.1f%%\n", strftime("%Y-%m-%d %H:%M", $1), $2}'`
  - Supprimer le blocage pare-feu : `sudo iptables -D INPUT 1`
