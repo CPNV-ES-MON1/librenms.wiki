@@ -102,6 +102,8 @@ Protocole :
      - Remettre la règle :
        - `sudo iptables -D INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
      - Nouvelle vérification du Dashboard
+- Preuve de la communication entre le client et le serveur :
+  - sudo tcpdump -i any host 10.0.2.12
   
 Logs :
 - Les logs mentionnant les transactions entre client et serveur données sont identifiés.
