@@ -30,6 +30,11 @@ curl -X GET   -H "Session-Token: xxx"   -H "App-Token: kf2M312OUX5NOj2BuQuaVeyhG
 
 # Commandes SQL
 
+Sélectionner DB
+```sql
+sudo mysql -u root librenms
+```
+
 Voir les alertes
 ```sql
 SELECT al.time_logged, ar.name, al.state, d.hostname  FROM alert_log al  JOIN alert_rules ar ON al.rule_id = ar.id  JOIN devices d ON al.device_id = d.device_id ORDER BY al.time_logged DESC;
