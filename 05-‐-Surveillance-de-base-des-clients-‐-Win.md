@@ -27,6 +27,8 @@ Vérification de la charge avant la réel mise en charge :
 Protocole : 
 - Utilisation de SNMP et autorisation du port 161 sur le client
 - Test du protocole :
+  - Vérification de la connectivité SNMP :
+     - snmpwalk -v2c -c public 10.0.2.11 1.3.6.1.2.1.1.1.0
   - Blocage du port 161 et vérification :
      - netsh advfirewall firewall add rule name="SNMP-BLOCK" protocol=UDP dir=in localport=161 action=block
      - Vérification sur le dashboard si il est visible
