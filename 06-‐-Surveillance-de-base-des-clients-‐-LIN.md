@@ -17,10 +17,18 @@ Ajout du client sur le serveur LibreNMS :
 - Vérification sur le dashboard
 
 ## Critères techniques :
-Protocole :
+Protocole : 
 - Utilisation de SNMP et autorisation du port 161 sur le client
 - Test du protocole :
+  - Vérification de la connectivité SNMP :
+     - snmpwalk -v2c -c public "ip client" 1.3.6.1.2.1.1.1.0
   - Blocage du port 161 et vérification :
+     - sudo iptables -A INPUT -p udp --dport 161 -j DROP
+     - Vérification sur le dashboard si il est visible
+     - Remettre ensuite la règle
+     - `sudo iptables -D INPUT 1`
+     - Vérification à nouveau snmpwalk -v2c -c public "ip client" 1.3.6.1.2.1.1.1.0
+     - Nouvelle vérification du Dashboard
 
 Logs :
 - Les logs mentionnant les transactions entre client et serveur données sont identifiés.
@@ -35,6 +43,41 @@ Logs :
    - Comparaison entre le client Linux et Windows :
       - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
       - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
+
+- Service de récupération des métriques :
+  - Avant de le bloquer je vais vérifier que je reçois bien les métriques en temps réel :
+```bash
+watch -n 10 '
+echo "======= Linux 10.0.2.12 =======";
+
+echo -n "Uptime : ";
+snmpget -v2c -c public 10.0.2.12 1.3.6.1.2.1.1.3.0 2>&1 | awk -F": " "{print \$2}";
+
+echo -n "CPU % : ";
+idle=$(snmpget -v2c -c public 10.0.2.12 1.3.6.1.4.1.2021.11.11.0 2>/dev/null | awk "{print \$NF}");
+if [ -n "$idle" ]; then echo "$((100 - idle))%"; else echo "N/A"; fi;
+
+echo -n "RAM used : ";
+memTotal=$(snmpget -v2c -c public 10.0.2.12 1.3.6.1.4.1.2021.4.5.0 2>/dev/null | awk "{print \$NF}");
+memAvail=$(snmpget -v2c -c public 10.0.2.12 1.3.6.1.4.1.2021.4.6.0 2>/dev/null | awk "{print \$NF}");
+
+if [ -n "$memTotal" ] && [ -n "$memAvail" ]; then
+  used=$((memTotal - memAvail))
+  echo "$used KB"
+else
+  echo "N/A"
+fi;
+
+echo -n "RAM total : ";
+if [ -n "$memTotal" ]; then echo "$memTotal KB"; else echo "N/A"; fi;
+'
+```
+- Maintenant je vais bloquer le SNMP et vérifier si ça fonctionne :
+  - `sudo iptables -A INPUT -p udp --dport 161 -j DROP`
+- Avec la commande watch au dessus revérifier les données (normalment timeout)
+- Remettre le SNMP :
+  - `sudo iptables -D INPUT 1`
+- Revérifier avec le watch
 
 Persistance des données :
 - Vérification de la persistance des données via le rrdtool :
