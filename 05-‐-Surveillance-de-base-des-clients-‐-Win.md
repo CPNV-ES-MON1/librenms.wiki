@@ -33,6 +33,8 @@ Protocole :
      - netsh advfirewall firewall delete rule name="SNMP-BLOCK"
      - Vérification à nouveau snmpwalk -v2c -c public "ip client" 1.3.6.1.2.1.1.1.0
      - Nouvelle vérification du Dashboard
+- Preuve de la communication entre le client et le serveur :
+  - sudo tcpdump -i any host 10.0.2.11
    
 Logs :
 - Les logs mentionnant les transactions entre client et serveur données sont identifiés.
