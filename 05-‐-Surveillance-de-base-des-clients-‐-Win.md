@@ -14,10 +14,7 @@ Vérification de la charge avant la réel mise en charge :
 - `Get-Counter '\Processor(_Total)\% Processor Time' -Continuous -SampleInterval 2` 
 
 <br>Commande PowerShell faite sur le client pour la mise en charge du CPU :</br> 
-- `Start-Job {
-    $end = (Get-Date).AddMinutes(1)
-    while((Get-Date) -lt $end) { $null = 1..500 | ForEach-Object { [math]::Sqrt($_) } }
-}`
+- `Start-Job { $end = (Get-Date).AddMinutes(1); while ((Get-Date) -lt $end) { $null = 1..500000 | ForEach-Object { [math]::Sqrt($_) } } }`
 
 <br>Vérification via le client en commande de la charge du CPU :</br>
 - `Get-Counter '\Processor(_Total)\% Processor Time' -Continuous -SampleInterval 2`
