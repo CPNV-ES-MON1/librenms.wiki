@@ -28,13 +28,13 @@ Protocole :
 - Utilisation de SNMP et autorisation du port 161 sur le client
 - Test du protocole :
   - Vérification de la connectivité SNMP :
-     - snmpwalk -v2c -c public 10.0.2.11 1.3.6.1.2.1.1.1.0
+     - snmpwalk -v2c -c public "ip client" 1.3.6.1.2.1.1.1.0
   - Blocage du port 161 et vérification :
      - netsh advfirewall firewall add rule name="SNMP-BLOCK" protocol=UDP dir=in localport=161 action=block
      - Vérification sur le dashboard si il est visible
      - Remettre ensuite la règle
      - netsh advfirewall firewall delete rule name="SNMP-BLOCK"
-     - Vérification à nouveau snmpwalk -v2c -c public 10.0.2.11 1.3.6.1.2.1.1.1.0
+     - Vérification à nouveau snmpwalk -v2c -c public "ip client" 1.3.6.1.2.1.1.1.0
      - Nouvelle vérification du Dashboard
    
 Logs :
@@ -48,8 +48,8 @@ Logs :
       - /opt/librenms/lnms config:get snmp.timeout
       - /opt/librenms/lnms config:get snmp.retries
    - Comparaison entre le client Windows et Linux :
-      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
-      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
+      - time snmpwalk -v2c -c public -t 1 -r 5 "ip client"
+      - time snmpwalk -v2c -c public -t 1 -r 5 "ip client"
 
 Persistance des données :
   - Vérification de la persistance des données via le rrdtool :
