@@ -2,7 +2,7 @@
 Ajout du client sur le serveur LibreNMS :
 - `Sudo su – librenms `</br>
 - `cd /opt/librenms/`</br>
-- `./lnms device:add --v2c -c public 10.229.37.251`
+- `./lnms device:add --v2c -c public "ip du client"`
 
 ## Scénario
 - Installation des paquets nécessaires pour le scénario :
@@ -30,7 +30,7 @@ Protocole :
      - Vérification à nouveau snmpwalk -v2c -c public "ip client" 1.3.6.1.2.1.1.1.0
      - Nouvelle vérification du Dashboard
 - Preuve de la communication entre le client et le serveur :
-  - sudo tcpdump -i any host 10.0.2.12
+  - sudo tcpdump -i any host "ip du client"
 
 Logs :
 - Les logs mentionnant les transactions entre client et serveur données sont identifiés.
@@ -43,8 +43,8 @@ Logs :
       - /opt/librenms/lnms config:get snmp.timeout
       - /opt/librenms/lnms config:get snmp.retries
    - Comparaison entre le client Linux et Windows :
-      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
-      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
+      - time snmpwalk -v2c -c public -t 1 -r 5 "ip du client linux"
+      - time snmpwalk -v2c -c public -t 1 -r 5 "ip du client windows"
 
 - Service de récupération des métriques :
   - Avant de le bloquer je vais vérifier que je reçois bien les métriques en temps réel :
