@@ -5,7 +5,7 @@
   - `ssh-keygen -t ed25519 -f ~/.ssh/librenms_restart -N ""`
 
 - Copier la clé SSH vers le client :
-  - `ssh-copy-id -i ~/.ssh/librenms_restart.pub cpnv@10.229.37.251`
+  - `ssh-copy-id -i ~/.ssh/librenms_restart.pub cpnv@"ip du client"`
 
 - Installation du plugin Nagios
   - `sudo apt install nagios-plugins -y`
@@ -74,7 +74,7 @@ Sur la page LibreNMS sous l'onglet services ajout d'un service :
 - Name : NTP_Service
 - Check Type : ntp_time
 - Description : NTP Service check 
-- Remote Host : 10.229.37.251
+- Remote Host : "ip du client"
 - Parameters : -w 0.5 -c 1
 
 ### Test d'arrêt de service 
@@ -95,15 +95,15 @@ Protocole :
 - Utilisation de SSH sur le port 22 entre serveur LibreNMS et client Linux
 - Test du protocole :
   - Blocage du port 22 entrant sur le client :
-     - `sudo iptables -A INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
+     - `sudo iptables -A INPUT -p tcp --dport 22 -s "ip du client" -j DROP`
      - Arrêter ntpsec pour déclencher l'alerte :
        - `sudo systemctl stop ntpsec`
      - Attendre ~2 minutes et vérifier que le service reste DOWN (le restart échoue)
      - Remettre la règle :
-       - `sudo iptables -D INPUT -p tcp --dport 22 -s 10.229.37.249 -j DROP`
+       - `sudo iptables -D INPUT -p tcp --dport 22 -s "ip du client" -j DROP`
      - Nouvelle vérification du Dashboard
 - Preuve de la communication entre le client et le serveur :
-  - sudo tcpdump -i any host 10.0.2.12
+  - sudo tcpdump -i any host "ip du client"
   
 Logs :
 - Les logs mentionnant les transactions entre client et serveur données sont identifiés.
@@ -116,8 +116,8 @@ Logs :
       - /opt/librenms/lnms config:get snmp.timeout
       - /opt/librenms/lnms config:get snmp.retries
    - Comparaison entre le client Linux et Windows :
-      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.251
-      - time snmpwalk -v2c -c public -t 1 -r 5 10.229.37.250
+      - time snmpwalk -v2c -c public -t 1 -r 5 "ip du client linux"
+      - time snmpwalk -v2c -c public -t 1 -r 5 "ip du client windows"
 
 - Service de récupération des métriques :
   - Avant de le bloquer je vais vérifier que je reçois bien les métriques en temps réel :
