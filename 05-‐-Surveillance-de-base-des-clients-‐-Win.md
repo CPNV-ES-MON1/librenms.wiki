@@ -83,6 +83,6 @@ Persistance des données :
   - Vérification de la persistance des données via le rrdtool :
     - Ram Physique :  `rrdtool fetch /opt/librenms/rrd/10.0.2.11/mempool-hrstorage-system-3.rrd AVERAGE --start -24h | grep -v "nan" | awk '{printf "%s\t%.0f MB used\t%.0f MB free\n", strftime("%Y-%m-%d %H:%M", $1), $2/1024/1024, $3/1024/1024}'`
     - RAM Virtuel : `rrdtool fetch /opt/librenms/rrd/10.0.2.11/mempool-hrstorage-virtual-2.rrd AVERAGE --start -24h | grep -v "nan" | awk '{printf "%s\t%.0f MB used\t%.0f MB free\n", strftime("%Y-%m-%d %H:%M", $1), $2/1024/1024, $3/1024/1024}'`
-    - CPU : `rrdtool fetch /opt/librenms/rrd/10.229.37.250/processor-hr-1.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^pro" | awk '{printf "%s\t%.1f%%\n", strftime("%Y-%m-%d %H:%M", $1), $2}'`
+    - CPU : `rrdtool fetch /opt/librenms/rrd/10.0.2.11/processor-hr-1.rrd AVERAGE --start -24h | grep -v "nan" | grep -v "^$" | grep -v "^pro" | awk '{printf "%s\t%.1f%%\n", strftime("%Y-%m-%d %H:%M", $1), $2}'`
   - Réactivation du SNMP :
      - `netsh advfirewall firewall delete rule name="SNMP-BLOCK"`
