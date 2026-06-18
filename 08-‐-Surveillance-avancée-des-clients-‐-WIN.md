@@ -10,7 +10,7 @@
     - `#!/bin/bash
 ssh -i /var/lib/librenms/.ssh/librenms_restart \
     -o StrictHostKeyChecking=no \
-    Administrator@10.229.37.250 "Restart-Service W32Time; Write-Host 'Service restarted OK'"`
+    Administrator@"ip du client" "Restart-Service W32Time; Write-Host 'Service restarted OK'"`
 
 - Permissions du script + rendre le script exécutable :
   -  sudo chmod +x /opt/librenms/scripts/restart_w32time_client.sh
@@ -62,7 +62,7 @@ Sur la page LibreNMS sous l'onglet services ajout d'un service :
 - Name : W32Time_Service
 - Check Type : ntp_time
 - Description : Restart W32Time on the windows clients
-- Remote Host : 10.229.37.250
+- Remote Host : "ip du client"
 - Parameters : -w 0.5 -c 1
 
 ### Test d'arrêt de service 
@@ -84,7 +84,7 @@ Protocole :
 - Utilisation de SSH sur le port 22 entre serveur LibreNMS et client Linux
 - Test du protocole :
   - Blocage du port 22 entrant sur le client :
-     - `New-NetFirewallRule -DisplayName "SSH-BLOCK" -Direction Inbound -Protocol TCP -LocalPort 22 -RemoteAddress 10.229.37.249 -Action Block`
+     - `New-NetFirewallRule -DisplayName "SSH-BLOCK" -Direction Inbound -Protocol TCP -LocalPort 22 -RemoteAddress "ip du client" -Action Block`
      - Arrêter W32Time pour déclencher l'alerte :
        - `Stop-Service W32Time`
      - Attendre ~2 minutes et vérifier que le service reste DOWN (le restart échoue)
